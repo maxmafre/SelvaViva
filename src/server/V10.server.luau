@@ -8,7 +8,7 @@ local V, C, RGB = Vector3.new, CFrame.new, Color3.fromRGB
 local remote = RS:FindFirstChild("SelvaVivaV10") or Instance.new("RemoteEvent")
 remote.Name = "SelvaVivaV10" remote.Parent = RS
 
-local LOBBY = V(0, 320, 0)
+local LOBBY = V(0, 42, 920)
 local ESPECIES = {
 	Lobo     = {cor=RGB(105,112,122), claro=RGB(205,210,205), escuro=RGB(52,58,68),  s=1.0,  orelha="tri",  cauda=1.0},
 	Coelho   = {cor=RGB(225,214,200), claro=RGB(250,245,238), escuro=RGB(150,130,115),s=0.72, orelha="longa",cauda=0.35},
@@ -34,7 +34,7 @@ end
 -- Se root==nil, pecas ancoradas em torno de origem (vitrine).
 local function construirAnimal(especie, pai, root, origem)
 	local e = ESPECIES[especie] or ESPECIES.Lobo
-	local s = e.s
+	local s = e.s*1.28
 	local modelo = Instance.new("Model") modelo.Name = root and "AnimalV10" or ("Vitrine_"..especie)
 	modelo.Parent = pai
 	local baseCF = root and root.CFrame or origem
@@ -178,11 +178,11 @@ if lobby then lobby:Destroy() end
 lobby = Instance.new("Folder") lobby.Name="LobbyV10" lobby.Parent=workspace
 local LY = LOBBY.Y
 -- ilha: disco de grama, terra embaixo, caminho de pedra, praca central
-bloco(lobby,"Ilha",V(120,4,120),RGB(86,160,74),C(LOBBY.X,LY-2,LOBBY.Z),Enum.Material.Grass,Enum.PartType.Cylinder)
+bloco(lobby,"Ilha",V(4,120,120),RGB(86,160,74),C(LOBBY.X,LY-2,LOBBY.Z),Enum.Material.Grass,Enum.PartType.Cylinder)
 	.CFrame = C(LOBBY.X,LY-2,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
-bloco(lobby,"Terra",V(96,16,96),RGB(120,86,55),C(LOBBY.X,LY-12,LOBBY.Z),Enum.Material.Ground,Enum.PartType.Cylinder)
+bloco(lobby,"Terra",V(16,96,96),RGB(120,86,55),C(LOBBY.X,LY-12,LOBBY.Z),Enum.Material.Ground,Enum.PartType.Cylinder)
 	.CFrame = C(LOBBY.X,LY-12,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
-bloco(lobby,"Praca",V(34,0.4,34),RGB(196,178,140),C(LOBBY.X,LY+0.2,LOBBY.Z),Enum.Material.Sand,Enum.PartType.Cylinder)
+bloco(lobby,"Praca",V(0.4,34,34),RGB(196,178,140),C(LOBBY.X,LY+0.2,LOBBY.Z),Enum.Material.Sand,Enum.PartType.Cylinder)
 	.CFrame = C(LOBBY.X,LY+0.2,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
 bloco(lobby,"CaminhoPortal",V(9,0.35,52),RGB(170,160,145),C(LOBBY.X,LY+0.18,LOBBY.Z-38),Enum.Material.Cobblestone)
 bloco(lobby,"CaminhoLoja",V(44,0.35,8),RGB(170,160,145),C(LOBBY.X+34,LY+0.18,LOBBY.Z+18),Enum.Material.Cobblestone)
@@ -205,7 +205,7 @@ for i=1,14 do
 	local ang=rng:NextNumber(0,math.pi*2) local raio=rng:NextNumber(38,52)
 	local x,z=LOBBY.X+math.cos(ang)*raio, LOBBY.Z+math.sin(ang)*raio
 	if math.abs(x-LOBBY.X)>8 or z>LOBBY.Z-10 then
-		bloco(lobby,"Tronco",V(2.2,11,2.2),RGB(96,64,40),C(x,LY+5.5,z),Enum.Material.Wood,Enum.PartType.Cylinder)
+		bloco(lobby,"Tronco",V(11,2.2,2.2),RGB(96,64,40),C(x,LY+5.5,z),Enum.Material.Wood,Enum.PartType.Cylinder)
 			.CFrame=C(x,LY+5.5,z)*CFrame.Angles(0,0,math.rad(90))
 		for j=1,3 do
 			bloco(lobby,"Copa",V(11-j*2,8-j,11-j*2),RGB(45+rng:NextInteger(0,25),130+rng:NextInteger(0,40),55),
@@ -223,9 +223,9 @@ end
 placa(lobby,"SELVA VIVA",V(LOBBY.X,LY+13,LOBBY.Z+24),V(26,5,0.6))
 bloco(lobby,"ArcoE",V(1.2,13,1.2),RGB(110,76,45),C(LOBBY.X-12,LY+6.5,LOBBY.Z+24),Enum.Material.Wood)
 bloco(lobby,"ArcoD",V(1.2,13,1.2),RGB(110,76,45),C(LOBBY.X+12,LY+6.5,LOBBY.Z+24),Enum.Material.Wood)
-bloco(lobby,"FonteBase",V(11,1.6,11),RGB(150,150,155),C(LOBBY.X,LY+0.8,LOBBY.Z+6),Enum.Material.Concrete,Enum.PartType.Cylinder)
+bloco(lobby,"FonteBase",V(1.6,11,11),RGB(150,150,155),C(LOBBY.X,LY+0.8,LOBBY.Z+6),Enum.Material.Concrete,Enum.PartType.Cylinder)
 	.CFrame=C(LOBBY.X,LY+0.8,LOBBY.Z+6)*CFrame.Angles(0,0,math.rad(90))
-bloco(lobby,"FonteAgua",V(9.4,0.5,9.4),RGB(70,180,230),C(LOBBY.X,LY+1.7,LOBBY.Z+6),Enum.Material.Glass,Enum.PartType.Cylinder,false)
+bloco(lobby,"FonteAgua",V(0.5,9.4,9.4),RGB(70,180,230),C(LOBBY.X,LY+1.7,LOBBY.Z+6),Enum.Material.Glass,Enum.PartType.Cylinder,false)
 	.CFrame=C(LOBBY.X,LY+1.7,LOBBY.Z+6)*CFrame.Angles(0,0,math.rad(90))
 bloco(lobby,"FontePilar",V(1.4,5,1.4),RGB(150,150,155),C(LOBBY.X,LY+3.4,LOBBY.Z+6),Enum.Material.Concrete)
 bloco(lobby,"FonteTopo",V(3.4,0.8,3.4),RGB(70,180,230),C(LOBBY.X,LY+6.2,LOBBY.Z+6),Enum.Material.Glass,Enum.PartType.Ball,false)
@@ -243,7 +243,7 @@ local ordem={"Lobo","Coelho","Capivara","Veado","Raposa","Arara","Onca"}
 for i,especie in ipairs(ordem) do
 	local ang = math.rad(150 + (i-1)*22)
 	local x,z = LOBBY.X+math.cos(ang)*40, LOBBY.Z+math.sin(ang)*40
-	bloco(lobby,"Pedestal",V(7,1.6,7),RGB(160,150,135),C(x,LY+0.8,z),Enum.Material.Concrete,Enum.PartType.Cylinder)
+	bloco(lobby,"Pedestal",V(1.6,7,7),RGB(160,150,135),C(x,LY+0.8,z),Enum.Material.Concrete,Enum.PartType.Cylinder)
 		.CFrame=C(x,LY+0.8,z)*CFrame.Angles(0,0,math.rad(90))
 	local olhar = C(V(x,LY+1.6,z), V(LOBBY.X,LY+1.6,LOBBY.Z))
 	construirAnimal(especie, lobby, nil, olhar)
