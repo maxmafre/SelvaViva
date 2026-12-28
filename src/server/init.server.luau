@@ -1210,7 +1210,7 @@ barra("XP",85,Color3.fromRGB(104,204,112))
 local bando=label(painel,"",UDim2.new(1,0,0,25),UDim2.fromOffset(0,112),12)
 local aviso=label(painel,"",UDim2.new(1,-4,0,25),UDim2.fromOffset(2,140),12)
 aviso.TextColor3=Color3.fromRGB(255,220,115)
-local banner=label(gui,"",UDim2.fromOffset(360,64),UDim2.new(0.5,-180,0,20),23)
+local banner=label(gui,"",UDim2.fromOffset(300,30),UDim2.new(0.5,-150,0,104),14)
 banner.BackgroundColor3=Color3.fromRGB(33,86,62) banner.Visible=false
 Instance.new("UICorner",banner).CornerRadius=UDim.new(0,14)
 local ultimo=pl:GetAttribute("Estagio") or "Filhote"
@@ -1224,8 +1224,8 @@ local function hud()
         (s<=20 and "Procure água!" or (f<=20 and "Precisa caçar!" or (pl:GetAttribute("Bioma") or "Selva")))
     if e~=ultimo then
         ultimo=e seq+=1 local token=seq
-        banner.Text="EVOLUÇÃO! Agora você é "..e banner.BackgroundTransparency=0.1 banner.Visible=true
-        task.delay(4,function() if seq==token then banner.Visible=false end end)
+        banner.Text="Evoluiu: "..e banner.BackgroundTransparency=0.1 banner.Visible=true
+        task.delay(2.5,function() if seq==token then banner.Visible=false end end)
     end
 end
 for _,n in ipairs({"Estagio","Nivel","Bando","Ordem","Fome","Sede","Bioma"}) do

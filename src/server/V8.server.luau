@@ -112,47 +112,7 @@ local APARENCIA = {
 }
 
 local function aplicarAparencia(pl)
-	local char = pl.Character
-	if not char then return end
-	local animal = pl:GetAttribute("AnimalAtual") or "Lobo"
-	local info = APARENCIA[animal] or APARENCIA.Lobo
-	for _, parte in ipairs(char:GetDescendants()) do
-		if parte:IsA("BasePart") and parte.Name ~= "HumanoidRootPart" then
-			parte.Color = info.cor
-		end
-	end
-	local hum = char:FindFirstChildOfClass("Humanoid")
-	if hum then
-		pcall(function()
-			local s = hum:FindFirstChild("BodyHeightScale")
-			if s then s.Value = info.escala end
-			local w = hum:FindFirstChild("BodyWidthScale")
-			if w then w.Value = info.escala end
-		end)
-	end
-	local cabeca = char:FindFirstChild("Head")
-	if cabeca then
-		for _, nome in ipairs({ "OrelhaV8E", "OrelhaV8D" }) do
-			local antiga = cabeca:FindFirstChild(nome)
-			if antiga then antiga:Destroy() end
-		end
-		if animal ~= "Arara" then
-			for _, lado in ipairs({ -0.35, 0.35 }) do
-				local orelha = Instance.new("Part")
-				orelha.Name = lado < 0 and "OrelhaV8E" or "OrelhaV8D"
-				orelha.Size = Vector3.new(0.25, animal == "Coelho" and 1.2 or 0.55, 0.15)
-				orelha.Color = info.cor
-				orelha.CanCollide = false
-				orelha.Massless = true
-				orelha.CFrame = cabeca.CFrame * CFrame.new(lado, 0.85, 0)
-				orelha.Parent = cabeca
-				local weld = Instance.new("WeldConstraint")
-				weld.Part0 = cabeca
-				weld.Part1 = orelha
-				weld.Parent = orelha
-			end
-		end
-	end
+	-- V10: quem veste o animal e esconde o humano e o V10.server; aqui nao mexe no avatar.
 end
 
 -- Missoes: visitar biomas (por posicao) e sobreviver. Recompensa em Folhas, validada no servidor.

@@ -24,5 +24,5 @@ task.spawn(function() -- evento chuva de folhas a cada 10 min: todos ganham
  while true do task.wait(600) for _,pl in ipairs(Players:GetPlayers()) do local ls=pl:FindFirstChild("leaderstats")
   if ls and ls:FindFirstChild("Folhas") then ls.Folhas.Value+=40 remote:FireClient(pl,"Evento","Chuva de Folhas +40") end end end
 end)
-Players.PlayerAdded:Connect(function(pl) task.delay(5,function() remote:FireClient(pl,"Evento","V9: caverna de cristais a sudoeste, loja no HUD") end) end)
+Players.PlayerAdded:Connect(function(pl) task.delay(5,function() remote:FireClient(pl,"Evento","Caverna de cristais a sudoeste") end) end)
 print("SELVA VIVA V9 pronta")

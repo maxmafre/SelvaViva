@@ -12,14 +12,15 @@ gui.ResetOnSpawn = false
 gui.Parent = pl:WaitForChild("PlayerGui")
 
 local aviso = Instance.new("TextLabel")
-aviso.Size = UDim2.fromScale(0.6, 0.07)
-aviso.Position = UDim2.fromScale(0.2, 0.06)
+aviso.AnchorPoint = Vector2.new(0.5, 0)
+aviso.Size = UDim2.fromOffset(320, 28)
+aviso.Position = UDim2.new(0.5, 0, 0, 40)
 aviso.BackgroundColor3 = Color3.fromRGB(18, 42, 28)
 aviso.BackgroundTransparency = 0.25
 aviso.TextColor3 = Color3.fromRGB(255, 230, 150)
-aviso.TextScaled = true
+aviso.TextSize = 14
 aviso.Font = Enum.Font.GothamBold
-aviso.Text = "Missoes: explore os biomas e ganhe Folhas"
+aviso.Text = "" aviso.Visible = false
 aviso.Parent = gui
 Instance.new("UICorner", aviso).CornerRadius = UDim.new(0, 14)
 
@@ -50,7 +51,9 @@ atualizarBotaoVoo()
 if remote then
 	remote.OnClientEvent:Connect(function(acao, valor)
 		if acao == "Missao" then
-			aviso.Text = tostring(valor)
+			aviso.Text = tostring(valor) aviso.Visible = true
+			local meu = aviso.Text
+			task.delay(2.5, function() if aviso.Text == meu then aviso.Visible = false end end)
 		elseif acao == "Voo" then
 			voar.Text = valor and "POUSAR" or "VOAR"
 			aviso.Text = valor and "Voando! Use o joystick/WASD para guiar" or "Pousou"
@@ -59,22 +62,7 @@ if remote then
 	remote:FireServer("ChecarGamePass")
 end
 
--- Animacao procedural leve: inclinacao ao correr e balanco ao voar (sem fingir animacao de mesh).
-local tempo = 0
-RunService.RenderStepped:Connect(function(dt)
-	tempo += dt
-	local char = pl.Character
-	local root = char and char:FindFirstChild("HumanoidRootPart")
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if not root or not hum then return end
-	local velocidade = root.AssemblyLinearVelocity.Magnitude
-	if pl:GetAttribute("Voando") then
-		-- asas imaginarias: balanco lateral suave
-		root.CFrame = root.CFrame * CFrame.Angles(0, 0, math.sin(tempo * 10) * 0.002)
-	elseif velocidade > 4 and hum.FloorMaterial ~= Enum.Material.Air then
-		root.CFrame = root.CFrame * CFrame.Angles(math.sin(tempo * 12) * 0.0015, 0, 0)
-	end
-end)
+-- Animacao do animal fica no V10.client (sem entortar o root).
 
 -- Avisa o servidor para reaplicar aparencia quando equipar pelo lobby V7
 if remoteV7 then
