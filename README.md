@@ -2,3 +2,6 @@
 Jogo animal Roblox. V6 base do Nexo em src/server/init.server.luau, V7 lobby/economia em src/server/V7.server.luau e src/client/init.client.luau.
 Universe 10795999056, place 133817319616607 (Ecos do instinto).
 Modelos mesh bonitos ainda em producao.
+
+## V13 meshes Nexo
+Asset IDs Model GLB: Lobo 80532898756142, Onca 82880355378204, Coelho 109273522300550, Veado 115878159052506, Capivara 132454964655528, Raposa 130091990227621, Arara 89908877630643. Loader src/server/V13.server.luau carrega via InsertService em ReplicatedStorage/SelvaViva_Meshes e veste jogador/vitrine via SelvaViva_ArtV11.
