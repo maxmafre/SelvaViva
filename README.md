@@ -5,3 +5,7 @@ Modelos mesh bonitos ainda em producao.
 
 ## V13 meshes Nexo
 Asset IDs Model GLB: Lobo 80532898756142, Onca 82880355378204, Coelho 109273522300550, Veado 115878159052506, Capivara 132454964655528, Raposa 130091990227621, Arara 89908877630643. Loader src/server/V13.server.luau carrega via InsertService em ReplicatedStorage/SelvaViva_Meshes e veste jogador/vitrine via SelvaViva_ArtV11.
+
+## V14 mesh sem esferas + pagina do jogo
+Correcao: mesh dentro de AnimalV10 > LoboVisual (filtros V6/V10 preservam), limpeza dos procedurais antigos, validacao escala/pivot, NPCs em mesh, fallback procedural visivel. Loader src/server/V14.server.luau, place build/SelvaViva_V14.rbxlx publicado revision 17.
+Icone Image asset 92409974250503 e thumbnail Image asset 127960027819431 aplicados via Open Cloud (icon/previews), descricao em assets/descricao.txt aplicada. Arquivos locais assets/ecos-do-instinto-icon.png e assets/ecos-do-instinto-thumbnail.png (binarios nao sobem pelo conector texto).

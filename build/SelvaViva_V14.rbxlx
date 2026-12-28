@@ -1,0 +1,2860 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<Item class="Workspace"><Properties><string name="Name">Workspace</string><bool name="StreamingEnabled">true</bool></Properties><Item class="SpawnLocation"><Properties><string name="Name">SpawnLocation</string><Vector3 name="size"><X>12</X><Y>1</Y><Z>12</Z></Vector3><CoordinateFrame name="CFrame"><X>-180</X><Y>40</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Anchored">true</bool><float name="Transparency">1</float></Properties></Item><Item class="Terrain"><Properties><string name="Name">Terrain</string></Properties></Item></Item>
+<Item class="Lighting"><Properties><string name="Name">Lighting</string><float name="ClockTime">14</float><float name="Brightness">2</float></Properties></Item>
+<Item class="ReplicatedStorage"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript"><Properties><string name="Name">SelvaViva_ArtV11</string><ProtectedString name="Source">local specs = {
+    Lobo = {
+        body={center=Vector3.new(0.0,1.77,-0.0728),size=Vector3.new(1.404,1.5182,2.9056),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,2.3743,-1.5465),size=Vector3.new(1.4429,1.7163,2.2671),pivot=Vector3.new(0,1.9,-0.83)},
+        jaw={center=Vector3.new(0.0,1.97,-2.2094),size=Vector3.new(0.4,0.2399,0.7586),pivot=Vector3.new(0,2.03,-1.88)},
+        upper1={center=Vector3.new(-0.481,1.2005,-1.0082),size=Vector3.new(0.352,0.9189,0.4543),pivot=Vector3.new(-0.481,1.47,-1.04)},
+        lower1={center=Vector3.new(-0.481,0.3915,-1.0669),size=Vector3.new(0.2992,0.783,0.6),pivot=Vector3.new(-0.481,0.7644,-0.893)},
+        upper2={center=Vector3.new(-0.481,1.1875,0.814),size=Vector3.new(0.5412,0.945,0.7306),pivot=Vector3.new(-0.481,1.47,0.89)},
+        lower2={center=Vector3.new(-0.481,0.4228,0.8755),size=Vector3.new(0.2992,0.8456,0.7957),pivot=Vector3.new(-0.481,0.7644,0.5519)},
+        upper3={center=Vector3.new(0.481,1.2005,-1.0082),size=Vector3.new(0.352,0.9189,0.4543),pivot=Vector3.new(0.481,1.47,-1.04)},
+        lower3={center=Vector3.new(0.481,0.3915,-1.0669),size=Vector3.new(0.2992,0.783,0.6),pivot=Vector3.new(0.481,0.7644,-0.893)},
+        upper4={center=Vector3.new(0.481,1.1875,0.814),size=Vector3.new(0.5412,0.945,0.7306),pivot=Vector3.new(0.481,1.47,0.89)},
+        lower4={center=Vector3.new(0.481,0.4228,0.8755),size=Vector3.new(0.2992,0.8456,0.7957),pivot=Vector3.new(0.481,0.7644,0.5519)},
+        tail={center=Vector3.new(0.0,1.63,2.1587),size=Vector3.new(0.3742,0.9576,1.9989),pivot=Vector3.new(0,1.84,1.22)},
+    },
+    Onca = {
+        body={center=Vector3.new(0.0,1.77,-0.0728),size=Vector3.new(1.6848,1.5182,2.9056),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,2.3195,-1.3952),size=Vector3.new(1.6262,1.6068,1.9645),pivot=Vector3.new(0,1.9,-0.83)},
+        jaw={center=Vector3.new(0.0,1.97,-2.0494),size=Vector3.new(0.56,0.2396,0.4386),pivot=Vector3.new(0,2.03,-1.88)},
+        upper1={center=Vector3.new(-0.5772,1.1457,-1.1274),size=Vector3.new(0.4,0.8885,0.4893),pivot=Vector3.new(-0.5772,1.4,-1.15)},
+        lower1={center=Vector3.new(-0.5772,0.3746,-1.18),size=Vector3.new(0.34,0.7492,0.6),pivot=Vector3.new(-0.5772,0.728,-1.01)},
+        upper2={center=Vector3.new(-0.5772,1.1309,0.835),size=Vector3.new(0.615,0.9182,0.7686),pivot=Vector3.new(-0.5772,1.4,0.89)},
+        lower2={center=Vector3.new(-0.5772,0.4101,0.8743),size=Vector3.new(0.34,0.8203,0.7813),pivot=Vector3.new(-0.5772,0.728,0.568)},
+        upper3={center=Vector3.new(0.5772,1.1457,-1.1274),size=Vector3.new(0.4,0.8885,0.4893),pivot=Vector3.new(0.5772,1.4,-1.15)},
+        lower3={center=Vector3.new(0.5772,0.3746,-1.18),size=Vector3.new(0.34,0.7492,0.6),pivot=Vector3.new(0.5772,0.728,-1.01)},
+        upper4={center=Vector3.new(0.5772,1.1309,0.835),size=Vector3.new(0.615,0.9182,0.7686),pivot=Vector3.new(0.5772,1.4,0.89)},
+        lower4={center=Vector3.new(0.5772,0.4101,0.8743),size=Vector3.new(0.34,0.8203,0.7813),pivot=Vector3.new(0.5772,0.728,0.568)},
+        tail={center=Vector3.new(0.0,1.63,2.1587),size=Vector3.new(0.3742,0.9576,1.9989),pivot=Vector3.new(0,1.84,1.22)},
+    },
+    Coelho = {
+        body={center=Vector3.new(0.0,0.9494,0.1285),size=Vector3.new(1.2274,1.2494,1.6196),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,2.054,-0.8449),size=Vector3.new(0.944,1.8944,1.1902),pivot=Vector3.new(0,1.15,-0.36)},
+        upper1={center=Vector3.new(-0.34,0.6408,-0.426),size=Vector3.new(0.272,0.5584,0.3111),pivot=Vector3.new(-0.34,0.73,-0.43)},
+        lower1={center=Vector3.new(-0.34,0.197,-0.4716),size=Vector3.new(0.2312,0.394,0.48),pivot=Vector3.new(-0.34,0.3796,-0.357)},
+        upper2={center=Vector3.new(-0.34,0.6307,0.47),size=Vector3.new(0.6482,0.5786,0.7075),pivot=Vector3.new(-0.34,0.73,0.47)},
+        lower2={center=Vector3.new(-0.34,0.2212,0.4497),size=Vector3.new(0.2312,0.4423,0.696),pivot=Vector3.new(-0.34,0.3796,0.3021)},
+        upper3={center=Vector3.new(0.34,0.6408,-0.426),size=Vector3.new(0.272,0.5584,0.3111),pivot=Vector3.new(0.34,0.73,-0.43)},
+        lower3={center=Vector3.new(0.34,0.197,-0.4716),size=Vector3.new(0.2312,0.394,0.48),pivot=Vector3.new(0.34,0.3796,-0.357)},
+        upper4={center=Vector3.new(0.34,0.6307,0.47),size=Vector3.new(0.6482,0.5786,0.7075),pivot=Vector3.new(0.34,0.73,0.47)},
+        lower4={center=Vector3.new(0.34,0.2212,0.4497),size=Vector3.new(0.2312,0.4423,0.696),pivot=Vector3.new(0.34,0.3796,0.3021)},
+        tail={center=Vector3.new(0.0,1.13,0.96),size=Vector3.new(0.6,0.58,0.62),pivot=Vector3.new(0,1.04,0.84)},
+    },
+    Veado = {
+        body={center=Vector3.new(0.0,2.4019,0.0061),size=Vector3.new(1.1,1.2629,2.7679),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,3.5097,-1.5075),size=Vector3.new(1.4132,2.4685,1.8751),pivot=Vector3.new(0,2.54,-0.84)},
+        upper1={center=Vector3.new(-0.37,1.7677,-0.824),size=Vector3.new(0.208,1.2646,0.4023),pivot=Vector3.new(-0.37,2.21,-0.91)},
+        lower1={center=Vector3.new(-0.37,0.5801,-0.8618),size=Vector3.new(0.1768,1.1602,0.4738),pivot=Vector3.new(-0.37,1.1492,-0.689)},
+        upper2={center=Vector3.new(-0.37,1.76,0.7198),size=Vector3.new(0.3198,1.28,0.7381),pivot=Vector3.new(-0.37,2.21,0.92)},
+        lower2={center=Vector3.new(-0.37,0.5986,0.8524),size=Vector3.new(0.1768,1.1972,0.9692),pivot=Vector3.new(-0.37,1.1492,0.4117)},
+        upper3={center=Vector3.new(0.37,1.7677,-0.824),size=Vector3.new(0.208,1.2646,0.4023),pivot=Vector3.new(0.37,2.21,-0.91)},
+        lower3={center=Vector3.new(0.37,0.5801,-0.8618),size=Vector3.new(0.1768,1.1602,0.4738),pivot=Vector3.new(0.37,1.1492,-0.689)},
+        upper4={center=Vector3.new(0.37,1.76,0.7198),size=Vector3.new(0.3198,1.28,0.7381),pivot=Vector3.new(0.37,2.21,0.92)},
+        lower4={center=Vector3.new(0.37,0.5986,0.8524),size=Vector3.new(0.1768,1.1972,0.9692),pivot=Vector3.new(0.37,1.1492,0.4117)},
+        tail={center=Vector3.new(0.0,2.5276,1.4651),size=Vector3.new(0.4,0.4932,0.6512),pivot=Vector3.new(0,2.5,1.2)},
+    },
+    Capivara = {
+        body={center=Vector3.new(0.0,1.1638,0.0062),size=Vector3.new(1.7025,1.7314,2.7961),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,1.7774,-1.5653),size=Vector3.new(1.2041,1.1937,1.5813),pivot=Vector3.new(0,1.46,-0.95)},
+        upper1={center=Vector3.new(-0.48,0.6381,-0.84),size=Vector3.new(0.352,0.5637,0.3923),pivot=Vector3.new(-0.48,0.73,-0.84)},
+        lower1={center=Vector3.new(-0.48,0.1991,-0.8908),size=Vector3.new(0.2992,0.3982,0.54),pivot=Vector3.new(-0.48,0.3796,-0.767)},
+        upper2={center=Vector3.new(-0.48,0.6251,0.88),size=Vector3.new(0.5412,0.5898,0.5907),pivot=Vector3.new(-0.48,0.73,0.88)},
+        lower2={center=Vector3.new(-0.48,0.2304,0.8839),size=Vector3.new(0.2992,0.4608,0.54),pivot=Vector3.new(-0.48,0.3796,0.7121)},
+        upper3={center=Vector3.new(0.48,0.6381,-0.84),size=Vector3.new(0.352,0.5637,0.3923),pivot=Vector3.new(0.48,0.73,-0.84)},
+        lower3={center=Vector3.new(0.48,0.1991,-0.8908),size=Vector3.new(0.2992,0.3982,0.54),pivot=Vector3.new(0.48,0.3796,-0.767)},
+        upper4={center=Vector3.new(0.48,0.6251,0.88),size=Vector3.new(0.5412,0.5898,0.5907),pivot=Vector3.new(0.48,0.73,0.88)},
+        lower4={center=Vector3.new(0.48,0.2304,0.8839),size=Vector3.new(0.2992,0.4608,0.54),pivot=Vector3.new(0.48,0.3796,0.7121)},
+        tail={center=Vector3.new(0.0,1.17,1.29),size=Vector3.new(0.26,0.26,0.3),pivot=Vector3.new(0,1.18,1.28)},
+    },
+    Raposa = {
+        body={center=Vector3.new(0.0,1.57,-0.0728),size=Vector3.new(1.1664,1.5182,2.9056),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,2.2291,-1.6265),size=Vector3.new(1.2534,1.826,2.4271),pivot=Vector3.new(0,1.7,-0.83)},
+        jaw={center=Vector3.new(0.0,1.77,-2.2894),size=Vector3.new(0.4,0.2399,0.9186),pivot=Vector3.new(0,1.83,-1.88)},
+        upper1={center=Vector3.new(-0.3996,0.9969,-1.0161),size=Vector3.new(0.304,0.7862,0.3856),pivot=Vector3.new(-0.3996,1.2,-1.04)},
+        lower1={center=Vector3.new(-0.3996,0.32,-1.0604),size=Vector3.new(0.2584,0.6401,0.48),pivot=Vector3.new(-0.3996,0.624,-0.92)},
+        upper2={center=Vector3.new(-0.3996,0.9857,0.8332),size=Vector3.new(0.4674,0.8087,0.6166),pivot=Vector3.new(-0.3996,1.2,0.89)},
+        lower2={center=Vector3.new(-0.3996,0.3471,0.8747),size=Vector3.new(0.2584,0.6941,0.6497),pivot=Vector3.new(-0.3996,0.624,0.614)},
+        upper3={center=Vector3.new(0.3996,0.9969,-1.0161),size=Vector3.new(0.304,0.7862,0.3856),pivot=Vector3.new(0.3996,1.2,-1.04)},
+        lower3={center=Vector3.new(0.3996,0.32,-1.0604),size=Vector3.new(0.2584,0.6401,0.48),pivot=Vector3.new(0.3996,0.624,-0.92)},
+        upper4={center=Vector3.new(0.3996,0.9857,0.8332),size=Vector3.new(0.4674,0.8087,0.6166),pivot=Vector3.new(0.3996,1.2,0.89)},
+        lower4={center=Vector3.new(0.3996,0.3471,0.8747),size=Vector3.new(0.2584,0.6941,0.6497),pivot=Vector3.new(0.3996,0.624,0.614)},
+        tail={center=Vector3.new(0.0,1.4036,2.1739),size=Vector3.new(0.915,0.8652,2.17),pivot=Vector3.new(0,1.64,1.22)},
+    },
+    Arara = {
+        body={center=Vector3.new(0.0,0.9647,0.0339),size=Vector3.new(0.8,1.0239,1.4484),pivot=Vector3.new(0,0,0)},
+        head={center=Vector3.new(0.0,1.569,-0.7881),size=Vector3.new(0.9104,0.753,1.2747),pivot=Vector3.new(0,1.24,-0.29)},
+        jaw={center=Vector3.new(0.0,1.32,-1.04),size=Vector3.new(0.38,0.22,0.44),pivot=Vector3.new(0,1.32,-0.94)},
+        wing1={center=Vector3.new(-1.0134,1.05,0.2844),size=Vector3.new(1.8042,0.3574,1.5337),pivot=Vector3.new(-0.25,1.06,-0.13)},
+        wing2={center=Vector3.new(1.0134,1.05,0.2844),size=Vector3.new(1.8042,0.3574,1.5337),pivot=Vector3.new(0.25,1.06,-0.13)},
+        tail={center=Vector3.new(0.0,0.6665,1.4665),size=Vector3.new(0.8012,0.4626,1.8726),pivot=Vector3.new(0,0.83,0.52)},
+        upper1={center=Vector3.new(-0.22,0.5012,-0.0076),size=Vector3.new(0.18,0.3185,0.1939),pivot=Vector3.new(-0.22,0.59,0)},
+        lower1={center=Vector3.new(-0.22,0.2224,-0.1527),size=Vector3.new(0.2311,0.3239,0.3825),pivot=Vector3.new(-0.22,0.31,-0.02)},
+        upper2={center=Vector3.new(0.22,0.5012,-0.0076),size=Vector3.new(0.18,0.3185,0.1939),pivot=Vector3.new(0.22,0.59,0)},
+        lower2={center=Vector3.new(0.22,0.2224,-0.1527),size=Vector3.new(0.2311,0.3239,0.3825),pivot=Vector3.new(0.22,0.31,-0.02)},
+    },
+}
+
+-- Selva Viva · V11 · adaptador de meshes originais e articulação rígida.
+-- Não cria geometria falsa: cada peça visível é um MeshPart importado.
+-- Os grupos sv_* são malhas de corpo, cabeça, mandíbula, cauda,
+-- pernas superiores/inferiores e asas com pivôs anatômicos distintos.
+local Art = {}
+local RS = game:GetService("ReplicatedStorage")
+local V, C = Vector3.new, CFrame.new
+local A = CFrame.Angles
+local warnings = {}
+local function warnOnce(key, message)
+    if not warnings[key] then warnings[key]=true; warn("[Selva Viva · Arte V11] "..message) end
+end
+local function typeName(tipo)
+    if tipo=="Onça" or tipo=="Onça-pintada" or tipo=="OncaPintada" then return "Onca" end
+    if tipo=="Pássaro" or tipo=="Passaro" then return "Arara" end
+    return tipo
+end
+function Art.ValidateTemplate(tipo,model)
+    tipo=typeName(tipo)
+    if not model or not specs[tipo] then return false end
+    local found={}
+    for _,p in ipairs(model:GetDescendants()) do
+        if p:IsA("MeshPart") then
+            local item=p
+            repeat
+                local group=item.Name:match("^sv_([%w]+)")
+                if group and specs[tipo][group] and not found[group] then found[group]=p; break end
+                item=item.Parent
+            until item==model or not item
+        end
+    end
+    for group in pairs(specs[tipo]) do
+        if not found[group] then return false end
+    end
+    return true, found
+end
+function Art.Ready(tipo)
+    tipo=typeName(tipo)
+    local folder=RS:FindFirstChild("SelvaViva_Meshes")
+    return Art.ValidateTemplate(tipo,folder and folder:FindFirstChild(tipo))
+end
+function Art.Build(root,pai,tipo,escala,altura,cor,alfa,ancora)
+    tipo=typeName(tipo)
+    local ready,found=Art.Ready(tipo)
+    if not ready then
+        warnOnce(tipo,"modelo "..tostring(tipo).." não foi importado ou faltam grupos sv_*. Confira Art/IMPORTAR.md")
+        return nil
+    end
+    local g=Instance.new("Model")
+    g.Name="LoboVisual"
+    g:SetAttribute("Arte","Mesh V11")
+    g.Parent=pai -- antes dos MeshParts, para o filtro do avatar preservar a arte
+    local nodes, pivots={}, {}
+    local baseColor=Color3.new(1,1,1)
+    if not ancora then
+        if typeof(cor)=="Color3" then baseColor=baseColor:Lerp(cor,.13) end
+        if alfa then baseColor=baseColor:Lerp(Color3.fromRGB(193,224,255),.15) end
+    end
+    for name,spec in pairs(specs[tipo]) do
+        local template=found[name]
+        local p=template:Clone()
+        p.Name="sv_"..name
+        for _,d in ipairs(p:GetDescendants()) do
+            if d:IsA("JointInstance") or d:IsA("Constraint") or d:IsA("Script") or d:IsA("LocalScript") then d:Destroy() end
+        end
+        p.Anchored=ancora==true
+        p.CanCollide=false; p.CanTouch=false; p.CanQuery=false
+        p.Massless=true
+        p.Size=spec.size*escala
+        p.Color=baseColor
+        p.Material=Enum.Material.SmoothPlastic
+        p.CastShadow=true
+        p.Transparency=0
+        local cf=C(spec.center*escala-V(0,altura,0))
+        p.CFrame=root.CFrame*cf
+        p.Parent=g
+        local motor
+        if not ancora then
+            motor=Instance.new("Motor6D")
+            motor.Name="Art_"..name
+            motor.Part0=root; motor.Part1=p
+            motor.C0=cf; motor.Parent=p
+        end
+        pivots[name]=spec.pivot
+        table.insert(nodes,{p=p,j=motor,base=C(spec.center),grupo=name,cor=baseColor})
+    end
+    return {meshV11=true,g=g,root=root,nodes=nodes,olhos={},piv=pivots,s=escala,altura=altura,tipo=tipo,fase=0,ancora=ancora}
+end
+local function about(p,rot) return C(p)*rot*C(-p) end
+function Art.Animate(a,dt,t,vel,estado,hit,ataque,noite)
+    if not a or not a.meshV11 then return false end
+    if not a.g.Parent or not a.root.Parent then return true end
+    estado=estado or ""
+    vel=vel or 0
+    dt=math.clamp(dt or 0,0,.10)
+    local bird=a.tipo=="Arara"
+    local rabbit=a.tipo=="Coelho"
+    local deer=a.tipo=="Veado"
+    local cat=a.tipo=="Onca"
+    local capy=a.tipo=="Capivara"
+    local rest=estado=="Descansar" or estado=="Dormir" or estado=="Deitar"
+    local eat=estado=="Beber" or estado=="Pastar" or estado=="Comer"
+    local recruit=estado=="Recrutar"
+    local dead=estado=="Morte" or estado=="Morto"
+    local swim=estado=="Nadar"
+    local flight=bird and (estado=="Voar" or estado=="Fugir")
+    local pace=math.clamp(vel/(rabbit and 13 or deer and 17 or 15),0,1)
+    local run=vel&gt;14 or estado=="Correr" or estado=="Fugir"
+    local phase=a.fase+(4+vel*.55)*dt*pace
+    if flight then phase=t*9 end
+    a.fase=phase
+    local bob=math.sin(t*2.4)*.021
+    if not rest and not dead then
+        bob+=math.sin(phase*2)*(rabbit and .18 or cat and .055 or .045)*pace
+    end
+    if rest then bob-=rabbit and .23 or capy and .25 or .42 end
+    if dead then bob-=.76 end
+    if swim then bob+=.74 end
+    if flight then bob+=math.sin(phase)*.065 end
+    local pitch=eat and -.55 or ataque and -.18 or recruit and .24 or math.sin(t*2)*.035
+    if rabbit and eat then pitch=-.28 end
+    if bird and eat then pitch=-.72 end
+    if deer and eat then pitch=-.85 end
+    local head=about(a.piv.head or V(),A(pitch,math.sin(t*1.7)*.05,0))
+    if ataque then head=C(0,0,-.18)*head end
+    local jaw=about(a.piv.jaw or V(),A(ataque and -.36 or eat and math.sin(t*10)*.085 or recruit and -.12 or 0,0,0))
+    local tail=about(a.piv.tail or V(),A(math.sin(t*2.1)*.07,math.sin(t*(run and 9 or 4))*(rest and .08 or capy and .06 or .28),0))
+    local poses={body=C(),head=head,jaw=head*jaw,tail=tail}
+    for i=1,4 do
+        local upper,lower="upper"..i,"lower"..i
+        if a.piv[upper] then
+            local off=(i==1 or i==4) and 0 or math.pi
+            if rabbit then off=(i==1 or i==3) and 0 or math.pi end
+            if bird then off=i*math.pi end
+            local angle=math.sin(phase+off)*(run and .87 or .54)*pace
+            local knee=math.max(0,math.sin(phase+off+.9))*.65*pace
+            if rest then angle=i%2==0 and -.48 or .58; knee=-.62 end
+            if dead then angle=i%2==0 and -.5 or .5; knee=.3 end
+            if swim then angle=math.sin(t*7+off)*.52; knee=.43 end
+            if flight then angle=-.72; knee=.52 end
+            local uf=about(a.piv[upper],A(angle,0,0))
+            poses[upper]=uf
+            poses[lower]=uf*about(a.piv[lower] or a.piv[upper],A(knee,0,0))
+        end
+    end
+    if bird then
+        for i,s in ipairs({-1,1}) do
+            local group="wing"..i
+            local amplitude=flight and math.sin(phase)*.95 or -.9
+            -- As asas se dobram para os flancos ao pousar.
+            poses[group]=about(a.piv[group],A(0,s*(flight and .05 or .7),s*amplitude))
+        end
+    end
+    local death=dead and A(0,0,math.pi/2) or C()
+    for _,n in ipairs(a.nodes) do
+        local color=hit and n.cor:Lerp(Color3.new(1,.52,.43),.65) or n.cor
+        local f=death*(poses[n.grupo] or C())*n.base
+        local cf=C(f.Position*a.s+V(0,bob*a.s-a.altura,0))*f.Rotation
+        if n.j then n.j.C0=cf else n.p.CFrame=a.root.CFrame*cf end
+        if n.p.Color~=color then n.p.Color=color end
+    end
+    return true
+end
+-- Cria uma miniatura animável para ViewportFrame/WorldModel ou cenário de lobby.
+-- Use o root retornado para girar a miniatura (sem câmera/humanoid externo).
+function Art.Preview(pai,tipo,escala,cf)
+    local root=Instance.new("Part")
+    root.Name="RaizPreview"
+    root.Anchored=true; root.Transparency=1; root.CanCollide=false
+    root.CanTouch=false; root.CanQuery=false
+    root.Size=V(.08,.08,.08); root.CFrame=cf or C()
+    root.Parent=pai
+    local vis=Art.Build(root,pai,tipo,escala or 1,0,nil,false,true)
+    if not vis then root:Destroy() return nil end
+    return vis
+end
+function Art.List()
+    return {"Lobo","Onca","Coelho","Veado","Capivara","Raposa","Arara"}
+end
+return Art
+</ProtectedString></Properties></Item><Item class="Folder"><Properties><string name="Name">SelvaViva_Meshes</string></Properties></Item></Item>
+<Item class="ServerScriptService"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script"><Properties><string name="Name">SelvaVivaV14Mesh</string><ProtectedString name="Source">-- SELVA VIVA V14: mesh sem esferas soltas.
+-- Causa V13: V6 esconde tudo fora de &quot;LoboVisual&quot; e V10/cliente escondem tudo
+-- fora de &quot;AnimalV10&quot;; a mesh caia no meio e sobravam as esferas procedurais.
+-- Correcao: mesh dentro de AnimalV10 &gt; LoboVisual (os dois filtros preservam),
+-- limpeza continua dos modelos procedurais antigos, validacao escala/pivot,
+-- NPCs V6/V11 tambem em mesh, fallback procedural visivel se a mesh falhar.
+local Players=game:GetService(&quot;Players&quot;)
+local RS=game:GetService(&quot;ReplicatedStorage&quot;)
+local InsertService=game:GetService(&quot;InsertService&quot;)
+local RunService=game:GetService(&quot;RunService&quot;)
+local IDS={Lobo=80532898756142,Onca=82880355378204,Coelho=109273522300550,Veado=115878159052506,Capivara=132454964655528,Raposa=130091990227621,Arara=89908877630643}
+local folder=RS:WaitForChild(&quot;SelvaViva_Meshes&quot;)
+for nome,id in pairs(IDS) do
+ if not folder:FindFirstChild(nome) then
+  local ok,modelo=pcall(function() return InsertService:LoadAsset(id) end)
+  if ok and modelo then modelo.Name=nome modelo.Parent=folder print(&quot;[V14] mesh carregada&quot;,nome)
+  else warn(&quot;[V14] falhou LoadAsset&quot;,nome,tostring(modelo)) end
+ end
+end
+local Art=require(RS:WaitForChild(&quot;SelvaViva_ArtV11&quot;))
+
+local function validar(v,especie)
+ if not v or not v.g then return false end
+ local n=0
+ for _,p in ipairs(v.g:GetDescendants()) do
+  if p:IsA(&quot;BasePart&quot;) then
+   n+=1
+   if not p:IsA(&quot;MeshPart&quot;) then return false end -- nada de esfera/peça solta
+   p.Transparency=0 p.CanCollide=false p.CanTouch=false p.CanQuery=false p.Massless=true
+  end
+ end
+ if n&lt;8 then return false end
+ local ok,cf,size=pcall(function() return v.g:GetBoundingBox() end)
+ if not ok then return false end
+ -- escala/pivot sãos: animal entre 1.5 e 9 studs de comprimento/altura
+ if size.Z&lt;1.5 or size.Z&gt;9 or size.Y&lt;0.8 or size.Y&gt;7 or size.X&gt;9 then
+  warn(&quot;[V14] escala/pivot fora do esperado&quot;,especie,size) return false
+ end
+ return true
+end
+
+local visuais={} -- [player]=visual mesh
+local function limparChar(char,manter)
+ for _,a in ipairs(char:GetChildren()) do
+  if a~=manter and (a.Name==&quot;LoboVisual&quot; or (a.Name==&quot;AnimalV10&quot; and a:GetAttribute(&quot;MeshV14&quot;)==nil)) then
+   a:Destroy()
+  end
+ end
+end
+local function fallbackVisivel(char)
+ -- mesh falhou: mantem procedural V10, mas garante visivel (V6 esconde fora de LoboVisual)
+ local atual=char:FindFirstChild(&quot;AnimalV10&quot;)
+ if atual then
+  for _,p in ipairs(atual:GetDescendants()) do if p:IsA(&quot;BasePart&quot;) then p.Transparency=0 end end
+ end
+end
+local function vestir(pl)
+ local char=pl.Character if not char then return end
+ local root=char:FindFirstChild(&quot;HumanoidRootPart&quot;) if not root then return end
+ local especie=pl:GetAttribute(&quot;AnimalAtual&quot;) or &quot;Lobo&quot;
+ if not IDS[especie] then especie=&quot;Lobo&quot; end
+ local atual=char:FindFirstChild(&quot;AnimalV10&quot;)
+ if atual and atual:GetAttribute(&quot;MeshV14&quot;)==especie then
+  limparChar(char,atual)
+  for _,p in ipairs(atual:GetDescendants()) do if p:IsA(&quot;BasePart&quot;) then p.Transparency=0 end end
+  return
+ end
+ if not Art.Ready(especie) then limparChar(char,nil) fallbackVisivel(char) return end
+ -- wrapper AnimalV10 &gt; LoboVisual: preservado pelos filtros V6 e V10/cliente
+ local wrapper=Instance.new(&quot;Model&quot;) wrapper.Name=&quot;AnimalV10&quot;
+ wrapper:SetAttribute(&quot;Especie&quot;,especie) wrapper:SetAttribute(&quot;MeshV14&quot;,especie)
+ wrapper.Parent=char
+ local v=Art.Build(root,wrapper,especie,1.15,2.6,nil,false,false)
+ if not validar(v,especie) then
+  wrapper:Destroy() visuais[pl]=nil
+  warn(&quot;[V14] mesh invalida, fallback procedural&quot;,especie)
+  fallbackVisivel(char) return
+ end
+ limparChar(char,wrapper)
+ visuais[pl]=v
+ print(&quot;[V14] jogador virou mesh&quot;,especie)
+end
+local function ligar(pl)
+ pl:GetAttributeChangedSignal(&quot;AnimalAtual&quot;):Connect(function() task.defer(vestir,pl) end)
+ pl.CharacterAdded:Connect(function() task.wait(0.6) vestir(pl) end)
+ if pl.Character then task.defer(vestir,pl) end
+end
+Players.PlayerAdded:Connect(ligar)
+for _,pl in ipairs(Players:GetPlayers()) do ligar(pl) end
+
+-- NPCs: troca esferas V6/V11 por mesh ancorada seguindo a Raiz
+local npcVisuais={} -- [model]={v=,root=,ultimaPos=,vel=}
+local function vestirNPC(g)
+ if npcVisuais[g] then return end
+ local tipo=g:GetAttribute(&quot;Tipo&quot;) or g.Name
+ if tipo==&quot;LoboSelvagem&quot; or tipo==&quot;LoboCompanheiro&quot; then tipo=&quot;Lobo&quot; end
+ if not IDS[tipo] or not Art.Ready(tipo) then return end
+ local root=g:FindFirstChild(&quot;Raiz&quot;) or g.PrimaryPart
+ if not root then return end
+ local velho=g:FindFirstChild(&quot;LoboVisual&quot;) if velho then velho:Destroy() end
+ local escala=tipo==&quot;Coelho&quot; and 0.8 or tipo==&quot;Veado&quot; and 1.0 or tipo==&quot;Onca&quot; and 1.15 or 0.95
+ local altura=root.Position.Y -- substituido abaixo pela altura logica
+ altura=tipo==&quot;Veado&quot; and 2.4 or tipo==&quot;Coelho&quot; and 1.05 or 2.2
+ local v=Art.Build(root,g,tipo,escala,altura,nil,false,true)
+ if validar(v,tipo) then npcVisuais[g]={v=v,root=root,pos=root.Position,vel=0}
+ else if v and v.g then v.g:Destroy() end end
+end
+local function limparNPCsEsfera()
+ local bio=workspace:FindFirstChild(&quot;BiodiversidadeV11&quot;)
+ if bio then for _,a in ipairs(bio:GetChildren()) do
+  if a:IsA(&quot;Model&quot;) and a.Name:sub(1,4)==&quot;NPC_&quot; then a:Destroy() end
+ end end
+ local mapa=workspace:FindFirstChild(&quot;SelvaViva_Mapa&quot;)
+ local fauna=mapa and mapa:FindFirstChild(&quot;AnimaisVivos&quot;)
+ if fauna then for _,g in ipairs(fauna:GetChildren()) do if g:IsA(&quot;Model&quot;) then vestirNPC(g) end end end
+end
+
+-- vitrine do lobby em mesh (sem procedural)
+task.spawn(function()
+ task.wait(4)
+ local lobby=workspace:FindFirstChild(&quot;LobbyV10&quot;) if not lobby then return end
+ for nome in pairs(IDS) do
+  local vit=lobby:FindFirstChild(&quot;Vitrine_&quot;..nome)
+  if vit and Art.Ready(nome) then
+   local cf,size=vit:GetBoundingBox()
+   local base=Instance.new(&quot;Part&quot;) base.Name=&quot;RaizVitrine_&quot;..nome base.Size=Vector3.new(0.1,0.1,0.1)
+   base.Transparency=1 base.Anchored=true base.CanCollide=false base.CanQuery=false
+   base.CFrame=CFrame.new(cf.Position.X,cf.Position.Y-size.Y/2,cf.Position.Z)
+   base.Parent=lobby
+   local v=Art.Build(base,lobby,nome,1.0,0,nil,false,true)
+   if validar(v,nome) then v.g.Name=&quot;VitrineMesh_&quot;..nome vit:Destroy()
+   elseif v and v.g then v.g:Destroy() base:Destroy() end
+  end
+  local vm=lobby:FindFirstChild(&quot;VitrineMesh_&quot;..nome)
+  if vm then for _,p in ipairs(vm:GetDescendants()) do if p:IsA(&quot;BasePart&quot;) then p.Transparency=0 end end end
+ end
+end)
+
+RunService.Heartbeat:Connect(function(dt)
+ local t=os.clock()
+ for pl,v in pairs(visuais) do
+  if v.g.Parent and pl.Character then
+   local root=pl.Character:FindFirstChild(&quot;HumanoidRootPart&quot;)
+   local vel=root and Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z).Magnitude or 0
+   local estado=vel&gt;14 and &quot;Correr&quot; or vel&gt;1 and &quot;Andar&quot; or &quot;Idle&quot;
+   if (pl:GetAttribute(&quot;AnimalAtual&quot;) or &quot;&quot;)==&quot;Arara&quot; and root and root.AssemblyLinearVelocity.Y&gt;3 then estado=&quot;Voar&quot; end
+   pcall(Art.Animate,v,dt,t,vel,estado,false,false,false)
+  end
+ end
+ for g,s in pairs(npcVisuais) do
+  if not g.Parent or not s.root.Parent then npcVisuais[g]=nil
+  else
+   local vel=dt&gt;0 and (s.root.Position-s.pos).Magnitude/dt or 0
+   s.pos=s.root.Position
+   pcall(Art.Animate,s.v,dt,t,math.min(vel,20),vel&gt;1 and &quot;Andar&quot; or &quot;Idle&quot;,false,false,false)
+  end
+ end
+end)
+-- rede de seguranca: nenhuma esfera procedural volta
+while true do
+ task.wait(0.5)
+ for _,pl in ipairs(Players:GetPlayers()) do vestir(pl) end
+ limparNPCsEsfera()
+end
+</ProtectedString></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV6Installer</string><ProtectedString name="Source">do
+    local W,T,L=workspace,workspace.Terrain,game.Lighting
+    local SSS,RS=game.ServerScriptService,game.ReplicatedStorage
+    local SPS=game.StarterPlayer.StarterPlayerScripts
+    local V,C,RGB=Vector3.new,CFrame.new,Color3.fromRGB
+    local M,R=Enum.Material,Random.new(347)
+    local AGUA=12
+
+    -- Limpa apenas a instalação Selva Viva
+    for _,v in ipairs({
+        {W,"SelvaViva_Mapa"},{SSS,"SelvaViva_LoboServidor"},
+        {SPS,"SelvaViva_LoboControle"},{RS,"SelvaViva_Correr"},
+        {RS,"SelvaViva_Acao"}
+    }) do
+        local a=v[1]:FindFirstChild(v[2])
+        if a then a:Destroy() end
+    end
+    local function folder(n,p)
+        local a=Instance.new("Folder")
+        a.Name=n a.Parent=p
+        return a
+    end
+    local mapa=folder("SelvaViva_Mapa",W)
+    local decor=folder("Vegetacao",mapa)
+    local fontes=folder("AguaPotavel",mapa)
+    local poleiros=folder("Poleiros",mapa)
+    local base=W:FindFirstChild("Baseplate")
+    if base and base:IsA("BasePart") then
+        base.Transparency=1 base.CanCollide=false base.CanQuery=false
+    end
+    local function config(n,v)
+        local ok=pcall(function() W[n]=v end)
+        if not ok then warn("Ajuste Workspace."..n.." manualmente") end
+    end
+    config("StreamingEnabled",true)
+    config("StreamingMinRadius",64)
+    config("StreamingTargetRadius",256)
+    config("StreamingIntegrityMode",Enum.StreamingIntegrityMode.PauseOutsideLoadedArea)
+    config("StreamOutBehavior",Enum.StreamOutBehavior.Opportunistic)
+    pcall(function()
+        game.StarterPlayer.EnableMouseLockOption=false
+        T.Decoration=true T.GrassLength=0.25
+    end)
+
+    -- Cinco biomas e mapa de 1280 x 1280
+    local function suave(a,b,x)
+        local t=math.clamp((x-a)/(b-a),0,1)
+        return t*t*(3-2*t)
+    end
+    local function rio(z)
+        return 110+math.sin(z/100)*75+math.sin(z/55)*25
+    end
+    local function largura(z) return 22+math.noise(z/100,0,9)*8 end
+    local function trilha(z)
+        return -180+math.sin(z/175)*130+math.sin(z/90)*45
+    end
+    local function terreno(x,z)
+        local n=math.noise(x/150,z/150,3)
+        local n2=math.noise(x/48,z/48,17)
+        local n3=math.noise(x/19,z/19,5)
+        local campo=suave(-140,80,-z+n2*60)
+        local mont=suave(40,300,x+n2*60)*suave(20,300,-z)
+        local pant=suave(30,260,x+n2*60)*suave(20,260,z)
+        local h=24+n*30+n2*8+n3*2-campo*5+mont*(44+n*25)
+        h=h*(1-pant)+(11+n*16+n2*8)*pant
+        local dist=math.abs(x-rio(z))
+        local mg=suave(largura(z),largura(z)+38,dist)
+        h=(2+n2*3)*(1-mg)+h*mg
+        local muro=suave(535,625,math.max(math.abs(x),math.abs(z)))
+        h=h*(1-muro)+(122+n2*23)*muro
+        local caminho=math.min(math.abs(x-trilha(z)),
+            math.abs(z-(-55+math.sin(x/155)*65+math.sin(x/42)*5)))
+        local b,mat="Selva",n2&gt;0 and M.LeafyGrass or M.Grass
+        if mont&gt;0.48 or muro&gt;0.18 then
+            b,mat="Montanha",n2&gt;0 and M.Slate or M.Rock
+        elseif dist&lt;largura(z)+12+n3*4 then b,mat="Praia",M.Sand
+        elseif pant&gt;0.55 then b,mat="Pantanal",h&lt;14 and M.Mud or M.LeafyGrass
+        elseif campo&gt;0.55 then b,mat="Cerrado",n2&gt;0.1 and M.Ground or M.Grass end
+        if caminho&lt;7+n3*3 and h&gt;AGUA+1 and muro&lt;0.1 then mat=M.Ground end
+        return h,mat,b,caminho
+    end
+    for mat,cor in pairs({
+        [M.Grass]=RGB(105,145,66),[M.LeafyGrass]=RGB(65,110,43),
+        [M.Ground]=RGB(145,112,76),[M.Sand]=RGB(219,200,156),
+        [M.Mud]=RGB(104,91,62),[M.Rock]=RGB(112,118,111),
+        [M.Slate]=RGB(86,97,103)
+    }) do T:SetMaterialColor(mat,cor) end
+
+    -- Terrain real, 100 setores, substituição inclusive dos voxels de ar
+    local setores=0
+    for bx=-640,512,128 do
+        for bz=-640,512,128 do
+            local mats,occ={},{}
+            for ix=1,32 do
+                mats[ix],occ[ix]={},{}
+                local col={}
+                for iz=1,32 do
+                    local h,mat=terreno(bx+(ix-0.5)*4,bz+(iz-0.5)*4)
+                    col[iz]={h,mat}
+                end
+                for iy=1,40 do
+                    mats[ix][iy],occ[ix][iy]={},{}
+                    local y=-16+(iy-1)*4
+                    for iz=1,32 do
+                        local h,mat=col[iz][1],col[iz][2]
+                        local o=math.clamp((h-y)/4,0,1)
+                        if o&gt;0 then
+                            mats[ix][iy][iz]=y&lt;h-7 and M.Rock or mat
+                            occ[ix][iy][iz]=o
+                        elseif h&lt;AGUA and y&lt;AGUA then
+                            mats[ix][iy][iz]=M.Water
+                            occ[ix][iy][iz]=math.clamp((AGUA-y)/4,0,1)
+                        else
+                            mats[ix][iy][iz]=M.Air occ[ix][iy][iz]=0
+                        end
+                    end
+                end
+            end
+            T:WriteVoxels(Region3.new(V(bx,-16,bz),V(bx+128,144,bz+128)),4,mats,occ)
+            setores+=1
+            if setores%10==0 then print("V6: setores",setores,"/100") end
+            task.wait()
+        end
+    end
+    T.WaterColor=RGB(35,139,148)
+    T.WaterTransparency=0.25 T.WaterWaveSize=0.2
+    T.WaterWaveSpeed=10 T.WaterReflectance=0.23
+    local rp=RaycastParams.new()
+    rp.FilterType=Enum.RaycastFilterType.Include
+    rp.FilterDescendantsInstances={T} rp.IgnoreWater=true
+    local function chao(x,z)
+        local r=W:Raycast(V(x,165,z),V(0,-205,0),rp)
+        return r and r.Position
+    end
+
+    -- Vegetação e pedras em modelos atômicos
+    local pecas,arvores,gigantes,palmas,rochas,plantas,aguas=0,0,0,0,0,0,0
+    local function modelo(n)
+        local g=Instance.new("Model")
+        g.Name=n g.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
+        return g
+    end
+    local function parte(g,tipo,n,tam,cf,cor,mat,col)
+        local a=Instance.new(tipo)
+        a.Name=n a.Size=tam a.CFrame=cf a.Color=cor a.Material=mat
+        a.Anchored=true a.CanCollide=col~=false a.CanTouch=false
+        a.CastShadow=a.CanCollide
+        if not a.CanCollide then a.CanQuery=false end
+        a.Parent=g pecas+=1 return a
+    end
+    local function galho(g,a,b,l,cor,col)
+        local p=parte(g,"Part","Madeira",V((b-a).Magnitude,l,l),
+            CFrame.lookAt((a+b)/2,b)*CFrame.Angles(0,math.pi/2,0),cor,M.Wood,col)
+        p.Shape=Enum.PartType.Cylinder
+    end
+    local function folha(g,pos,tam,cor)
+        parte(g,R:NextNumber()&lt;0.5 and "WedgePart" or "CornerWedgePart","Folhagem",tam,
+            C(pos)*CFrame.Angles(R:NextNumber(-0.6,0.6),R:NextNumber(0,6.28),
+            R:NextNumber(-0.45,0.45)),cor,M.Grass,false)
+    end
+    local function copa(g,pos,s)
+        for i=1,5 do
+            local ang=i*2.4 local t=R:NextInteger(0,31)
+            folha(g,pos+V(math.cos(ang)*s*0.3,(i%2)*s*0.19,math.sin(ang)*s*0.3),
+                V(s*1.2,s*0.55,s),RGB(31+t,97+t,34+t))
+        end
+    end
+    local function pouso(pos)
+        local a=Instance.new("Vector3Value")
+        a.Name="Galho" a.Value=pos a.Parent=poleiros
+    end
+    local locais={}
+    local sz=-40 local sx=trilha(sz)
+    local function gigante(a)
+        local g=modelo("ArvoreGigante_Oca")
+        local madeira=RGB(95,65,39)
+        for j=0,15 do
+            local ang=j*math.pi/8
+            local dir=V(math.cos(ang),0,math.sin(ang))
+            -- Deixa uma abertura de verdade para o lobo entrar
+            if dir.Z&gt; -0.76 then
+                local pos=a+dir*8.5+V(0,15,0)
+                parte(g,"Part","Tronco",V(4.2,32,2.6),
+                    CFrame.lookAt(pos,pos+dir),madeira,M.Wood,true)
+                galho(g,a+dir*8.5+V(0,2,0),a+dir*13,1.8,madeira,true)
+            end
+        end
+        local piso=parte(g,"Part","Piso",V(0.35,15.7,15.7),
+            C(a+V(0,0.12,0))*CFrame.Angles(0,0,math.pi/2),RGB(130,92,55),M.WoodPlanks,true)
+        piso.Shape=Enum.PartType.Cylinder
+        local lamp=parte(g,"Part","Luz interna",V(0.5,0.5,0.5),
+            C(a+V(0,8,0)),RGB(255,204,134),M.Neon,false)
+        local luz=Instance.new("PointLight")
+        luz.Color=RGB(255,205,140) luz.Brightness=1.7 luz.Range=24 luz.Parent=lamp
+        for j=1,5 do
+            local dir=V(math.cos(j*1.26),0,math.sin(j*1.26))
+            local fim=a+dir*19+V(0,34,0)
+            galho(g,a+V(0,29,0)+dir*7,fim,4.2,madeira,true)
+            copa(g,fim+V(0,3,0),15)
+            if j&lt;=2 then pouso(fim+V(0,2.8,0)) end
+        end
+        copa(g,a+V(0,38,0),19)
+        g.Parent=decor table.insert(locais,a) gigantes+=1
+    end
+    for i=1,130 do
+        if gigantes&gt;=5 then break end
+        local x,z
+        if i&lt;=15 then x=sx+38+R:NextNumber(-8,8) z=sz+R:NextNumber(10,46)
+        else x,z=R:NextNumber(-500,-120),R:NextNumber(-100,480) end
+        local h,_,_,d=terreno(x,z) local a=chao(x,z)
+        if a and h&gt;AGUA+4 and d&gt;17 then
+            local ok=true
+            for _,v in ipairs(locais) do if (a-v).Magnitude&lt;55 then ok=false end end
+            for _,o in ipairs({V(9,0,0),V(-9,0,0),V(0,0,10),V(0,0,-12)}) do
+                local b=chao(x+o.X,z+o.Z)
+                if not b or math.abs(b.Y-a.Y)&gt;2 then ok=false end
+            end
+            if ok then gigante(a) end
+        end
+    end
+    local limite={Selva=88,Cerrado=28,Pantanal=18,Praia=22,Montanha=10}
+    local cont={Selva=0,Cerrado=0,Pantanal=0,Praia=0,Montanha=0}
+    for i=1,850 do
+        local x,z=R:NextNumber(-525,525),R:NextNumber(-525,525)
+        local h,_,b,d=terreno(x,z) local a=chao(x,z) local livre=true
+        if a then for _,v in ipairs(locais) do if (a-v).Magnitude&lt;24 then livre=false end end end
+        if a and livre and h&gt;AGUA+1 and d&gt;15 and cont[b]&lt;limite[b] then
+            cont[b]+=1
+            local g=modelo(b.."_Arvore")
+            local madeira=RGB(R:NextInteger(75,118),68,43)
+            local h=b=="Selva" and R:NextNumber(16,29) or R:NextNumber(8,17)
+            local m=a+V(R:NextNumber(-1,1),h*0.55,0)
+            local topo=a+V(R:NextNumber(-2,3),h,0) local l=R:NextNumber(1.6,3)
+            if b=="Praia" or (b=="Pantanal" and i%2==0) then
+                palmas+=1 galho(g,a,m,1.8,madeira,true) galho(g,m,topo,1.15,madeira,true)
+                for j=1,7 do
+                    local dir=V(math.cos(j*6.28/7),0,math.sin(j*6.28/7))
+                    local pos=topo+dir*3
+                    parte(g,"WedgePart","Palma",V(2.7,1.4,7.5),
+                        CFrame.lookAt(pos,pos+dir),RGB(55,158,58),M.Grass,false)
+                end
+                pouso(topo+V(0,1,0))
+            else
+                arvores+=1 galho(g,a,m,l,madeira,true) galho(g,m,topo,l*0.65,madeira,true)
+                for j=1,3 do
+                    local ang=j*2.1+R:NextNumber(-0.4,0.4)
+                    local dir=V(math.cos(ang),0,math.sin(ang))
+                    local fim=topo+dir*R:NextNumber(3,6)-V(0,2,0)
+                    galho(g,m,fim,l*0.45,madeira,true)
+                    copa(g,fim,b=="Selva" and 8 or 6)
+                    if j==1 then pouso(fim+V(0,1.2,0)) end
+                    if h&gt;20 then galho(g,a+V(0,2,0),a+dir*4,l*0.4,madeira,true) end
+                end
+            end
+            g.Parent=decor
+        end
+    end
+    for i=1,330 do
+        local x,z=R:NextNumber(-550,550),R:NextNumber(-550,550)
+        local h,_,b,d=terreno(x,z) local a=chao(x,z) local livre=true
+        if a then for _,v in ipairs(locais) do if (v-a).Magnitude&lt;22 then livre=false end end end
+        if a and livre and h&gt;AGUA-1 and d&gt;10 then
+            local g=modelo(b.."_Detalhe")
+            if b=="Montanha" or i%3==0 then
+                local s=R:NextNumber(2,7)
+                for j=1,3 do
+                    local t=R:NextNumber(0.6,1.2)*s
+                    parte(g,j%2==0 and "CornerWedgePart" or "WedgePart","Rocha",
+                        V(t,t*0.8,t*1.4),C(a+V(R:NextNumber(-1.5,1.5),t*0.27,R:NextNumber(-1.5,1.5)))*
+                        CFrame.Angles(R:NextNumber(-0.8,0.8),R:NextNumber(0,6.28),R:NextNumber(-0.6,0.6)),
+                        RGB(88+j*13,98+j*9,94+j*7),j==1 and M.Rock or M.Slate,true)
+                    rochas+=1
+                end
+            else
+                plantas+=1
+                local cor=b=="Cerrado" and RGB(157,149,65) or RGB(46,140,53)
+                local tam=b=="Pantanal" and 2.5 or R:NextNumber(1,2)
+                for j=1,4 do
+                    local dir=V(math.cos(j*1.57),0,math.sin(j*1.57))
+                    local pos=a+dir*tam*0.5+V(0,tam*0.55,0)
+                    parte(g,"WedgePart","Planta",V(tam*0.45,tam*1.4,tam*1.5),
+                        CFrame.lookAt(pos,pos+dir),cor,M.Grass,false)
+                end
+                if i%4==0 then
+                    folha(g,a+V(0,1.15,0),V(0.65,0.5,0.65),RGB(242,191,55))
+                    folha(g,a+V(0.35,1.2,0),V(0.45,0.4,0.5),RGB(250,120,139))
+                end
+            end
+            g.Parent=decor
+        end
+    end
+    local function fonte(x,z)
+        local a=chao(x,z)
+        if not a or a.Y&gt;AGUA+5 then return end
+        local p=parte(fontes,"Part","Beber",V(1,1,1),C(x,math.max(a.Y,AGUA)+1,z),RGB(0,0,0),M.SmoothPlastic,false)
+        p.Transparency=1 aguas+=1
+    end
+    for z=-510,510,27 do
+        fonte(rio(z)-largura(z)-7,z) fonte(rio(z)+largura(z)+7,z)
+    end
+    for x=160,500,50 do for z=160,500,50 do
+        local h,_,b=terreno(x,z) if h&lt;AGUA and b=="Pantanal" then fonte(x,z) end
+    end end
+
+    -- Montanhas-limite com barreiras e spawn seguro
+    for _,lado in ipairs({-1,1}) do for _,eixo in ipairs({"X","Z"}) do
+        local pos=eixo=="X" and V(lado*620,125,0) or V(0,125,lado*620)
+        local dim=eixo=="X" and V(8,320,1280) or V(1280,320,8)
+        local p=parte(mapa,"Part","Limite",dim,C(pos),RGB(0,0,0),M.SmoothPlastic,true)
+        p.Transparency=1 p.CastShadow=false
+    end end
+    for _,a in ipairs(W:GetChildren()) do if a:IsA("SpawnLocation") then a.Enabled=false end end
+    local spawn=Instance.new("SpawnLocation") spawn.Name="SpawnSelva"
+    spawn.Size=V(7,1,7) spawn.Position=(chao(sx,sz) or V(sx,30,sz))+V(0,0.5,0)
+    spawn.Anchored=true spawn.Neutral=true spawn.Transparency=1 spawn.Parent=mapa
+    L.ClockTime=16.5 L.GlobalShadows=true
+    local at=L:FindFirstChild("SelvaViva_Atmosfera") or Instance.new("Atmosphere")
+    at.Name="SelvaViva_Atmosfera" at.Parent=L at.Density=0.19 at.Haze=0.8 at.Color=RGB(204,233,217)
+
+    -- SERVIDOR: sobrevivência, evolução, bando, fauna e ciclo
+    local evento=Instance.new("RemoteEvent") evento.Name="SelvaViva_Acao" evento.Parent=RS
+    local S=Instance.new("Script") S.Name="SelvaViva_LoboServidor"
+    S.Source=[==[
+
+local P=game:GetService("Players")
+local Run=game:GetService("RunService")
+local Tween=game:GetService("TweenService")
+local Debris=game:GetService("Debris")
+local DS=game:GetService("DataStoreService")
+local W,L=workspace,game.Lighting
+local mapa=W:WaitForChild("SelvaViva_Mapa")
+local spawn=mapa:WaitForChild("SpawnSelva")
+local remote=game.ReplicatedStorage:WaitForChild("SelvaViva_Acao")
+local V,C,RGB=Vector3.new,CFrame.new,Color3.fromRGB
+local R=Random.new(602)
+local runtime=Instance.new("Folder")
+runtime.Name="AnimaisVivos" runtime.Parent=mapa
+local animais,aves,lumes,perfis,visuais,ultimo={},{},{},{},{},{}
+local noite=false
+local store
+pcall(function() store=DS:GetDataStore("SelvaViva_ProgressoV5") end)
+local etapas={
+    {nome="Filhote",min=0,s=0.78,vel=15,dano=30,cor=RGB(149,151,150)},
+    {nome="Jovem",min=100,s=0.96,vel=17,dano=38,cor=RGB(113,125,133)},
+    {nome="Adulto",min=300,s=1.12,vel=19,dano=47,cor=RGB(83,94,106)},
+    {nome="Alfa",min=600,s=1.3,vel=21,dano=60,cor=RGB(47,54,65)}
+}
+local function etapa(pl)
+    local x=pl:GetAttribute("XP") or 0
+    for i=4,1,-1 do if x&gt;=etapas[i].min then return etapas[i],i end end
+end
+local function xp(pl,n)
+    if not pl.Parent then return end
+    local x=(pl:GetAttribute("XP") or 0)+n
+    pl:SetAttribute("XP",x)
+    pl:SetAttribute("Nivel",math.floor(x/100)+1)
+    pl:SetAttribute("Estagio",etapa(pl).nome)
+end
+local function vivo(pl)
+    local c=pl.Character
+    local h=c and c:FindFirstChildOfClass("Humanoid")
+    local r=c and c:FindFirstChild("HumanoidRootPart")
+    if h and r and h.Health&gt;0 then return c,h,r end
+end
+local function somar(pl,n,v)
+    local a=pl:GetAttribute(n) or 100
+    local b=math.clamp(a+v,0,100)
+    pl:SetAttribute(n,b) return b-a
+end
+local function salvar(pl)
+    local f=perfis[pl]
+    if not store or not f or not f.carregado then return end
+    local dados={XP=pl:GetAttribute("XP") or 0,Biomas=f.visitados}
+    local ok=pcall(function()
+        store:UpdateAsync("p_"..pl.UserId,function(old)
+            old=type(old)=="table" and old or {}
+            local b=type(old.Biomas)=="table" and old.Biomas or {}
+            for k in pairs(dados.Biomas) do b[k]=true end
+            return {XP=math.max(tonumber(old.XP) or 0,dados.XP),Biomas=b}
+        end)
+    end)
+    if not ok then warn("Selva V6: save indisponível") end
+end
+local function modelo(n)
+    local g=Instance.new("Model")
+    g.Name=n g.ModelStreamingMode=Enum.ModelStreamingMode.Atomic
+    return g
+end
+local function parte(g,n,tam,cor,cf,ancora,forma,tipo)
+    local a=Instance.new(tipo or "Part")
+    a.Name=n a.Size=tam a.Color=cor a.CFrame=cf
+    if a:IsA("Part") then a.Shape=forma or Enum.PartType.Ball end
+    a.Material=Enum.Material.SmoothPlastic
+    a.Anchored=ancora a.CanCollide=false a.CanTouch=false
+    a.CanQuery=false a.Massless=true a.Parent=g
+    return a
+end
+local function prompt(obj,acao,nome,dist)
+    local p=Instance.new("ProximityPrompt")
+    p.ActionText=acao p.ObjectText=nome p.KeyboardKeyCode=Enum.KeyCode.E
+    p.MaxActivationDistance=dist p.RequiresLineOfSight=false p.HoldDuration=0.15
+    p.Parent=obj return p
+end
+local ray=RaycastParams.new()
+ray.FilterType=Enum.RaycastFilterType.Include
+ray.FilterDescendantsInstances={W.Terrain} ray.IgnoreWater=true
+local obst=RaycastParams.new()
+obst.FilterType=Enum.RaycastFilterType.Include
+obst.FilterDescendantsInstances={mapa.Vegetacao}
+obst.RespectCanCollide=true
+local overlap=OverlapParams.new()
+overlap.FilterType=Enum.RaycastFilterType.Include
+overlap.FilterDescendantsInstances={mapa.Vegetacao}
+local function chao(x,z)
+    local a=W:Raycast(V(x,165,z),V(0,-205,0),ray)
+    return a and a.Position
+end
+local function livre(a,raio)
+    if not a or a.Y&lt;13.2 or a.Y&gt;85 then return false end
+    if math.abs(a.X)&gt;535 or math.abs(a.Z)&gt;535 then return false end
+    for _,p in ipairs(W:GetPartBoundsInRadius(a+V(0,1.6,0),raio or 2,overlap)) do
+        if p.CanCollide then return false end
+    end
+    return true
+end
+local function horizontal(v)
+    local a=V(v.X,0,v.Z)
+    return a.Magnitude&gt;0.001 and a.Unit or V(0,0,-1)
+end
+
+-- Arte original: formas sobrepostas, peito e ancas esculpidos,
+-- pescoço, focinho, mandíbula, pelos, olhos, patas com dois segmentos.
+-- NPCs usam peças ancoradas movidas diretamente (sem Motor6D).
+-- Somente o lobo do jogador usa juntas ligadas ao Humanoid invisível.
+local function arte(root,pai,tipo,escala,altura,cor,alfa,ancora)
+    local g=modelo("LoboVisual") g.Parent=pai
+    local nodes,olhos={},{}
+    local pivots={}
+    local bodyY=1.65
+    local onca=tipo=="Onca"
+    local cervo=tipo=="Veado"
+    local coelho=tipo=="Coelho"
+    local claro=coelho and RGB(225,214,200) or onca and RGB(245,219,161) or RGB(192,198,195)
+    local escuro=coelho and RGB(108,89,80) or onca and RGB(66,45,29) or RGB(48,54,64)
+    local preto=RGB(22,25,29)
+    local function cf(x,y,z,rx,ry,rz)
+        return C(x,y,z)*CFrame.Angles(math.rad(rx or 0),math.rad(ry or 0),math.rad(rz or 0))
+    end
+    local function node(n,tam,c,base,grupo,forma,classe)
+        local pos=base.Position
+        local localcf=C(pos*escala-V(0,altura,0))*base.Rotation
+        local a=parte(g,n,tam*escala,c,root.CFrame*localcf,ancora,forma,classe)
+        local m
+        if not ancora then
+            m=Instance.new("Motor6D")
+            m.Part0=root m.Part1=a m.C0=localcf m.Parent=a
+        end
+        table.insert(nodes,{p=a,j=m,base=base,grupo=grupo,cor=c})
+        return a
+    end
+    local function piv(n,x,y,z) pivots[n]=V(x,y,z) end
+    piv("head",0,2.02,-1.18) piv("jaw",0,2.18,-1.98)
+    piv("tail",0,1.75,1.28)
+    if cervo then
+        bodyY=2.25 piv("head",0,2.8,-0.93) piv("jaw",0,3.05,-1.92)
+        piv("tail",0,2.4,1.15)
+        node("Torax",V(1.02,1.35,2.45),cor,cf(0,2.25,0),"body")
+        node("Ancas",V(1.14,1.25,1.3),cor,cf(0,2.2,0.87),"body")
+        node("Peito",V(0.92,1.4,1.05),claro,cf(0,2.28,-0.94,-12),"body")
+        node("Pescoco",V(0.75,1.67,0.86),cor,cf(0,2.85,-1.05,22),"head")
+        node("Cabeca",V(0.9,0.88,1.2),cor,cf(0,3.4,-1.51),"head")
+        node("Focinho",V(0.57,0.48,0.86),claro,cf(0,3.21,-2.02),"head")
+        node("Nariz",V(0.5,0.3,0.31),preto,cf(0,3.24,-2.43),"head")
+        node("Rabo branco",V(0.44,0.55,0.7),claro,cf(0,2.44,1.46,25),"tail")
+        for _,l in ipairs({-1,1}) do
+            node("Orelha",V(0.33,0.8,0.43),cor,cf(l*0.43,3.78,-1.35,0,0,-l*40),"head")
+            node("Interior",V(0.19,0.5,0.21),claro,cf(l*0.5,3.78,-1.51,0,0,-l*40),"head")
+            node("Chifre",V(0.15,1.07,0.16),RGB(174,155,115),cf(l*0.28,4.15,-1.27,-15,0,-l*18),"head")
+            node("Ramo chifre",V(0.13,0.58,0.14),RGB(174,155,115),cf(l*0.48,4.3,-1.16,-38,0,-l*35),"head")
+            local eye=node("Olho",V(0.19,0.22,0.18),RGB(103,72,39),cf(l*0.4,3.49,-1.79),"head")
+            table.insert(olhos,eye)
+            node("Pupila",V(0.1,0.14,0.1),preto,cf(l*0.45,3.49,-1.82),"head")
+            node("Reflexo",V(0.045,0.045,0.045),RGB(255,255,244),cf(l*0.49,3.54,-1.85),"head")
+        end
+    elseif coelho then
+        bodyY=1.0 piv("head",0,1.23,-0.62) piv("jaw",0,1.26,-1.1) piv("tail",0,1,0.65)
+        node("Corpo",V(1.05,1.03,1.5),cor,cf(0,1,0.12),"body")
+        node("Ancas",V(1.14,1.12,1.0),cor,cf(0,1,0.56),"body")
+        node("Peito",V(0.75,0.86,0.7),claro,cf(0,1.08,-0.54),"body")
+        node("Cabeca",V(0.85,0.86,0.86),cor,cf(0,1.53,-0.69),"head")
+        node("Bochecha",V(0.74,0.43,0.6),claro,cf(0,1.39,-1.04),"head")
+        node("Nariz",V(0.23,0.18,0.22),RGB(221,149,143),cf(0,1.48,-1.33),"head")
+        node("Rabo fofo",V(0.63,0.57,0.56),claro,cf(0,1.15,1.24),"tail")
+        for _,l in ipairs({-1,1}) do
+            node("Orelha longa",V(0.29,1.27,0.28),cor,cf(l*0.28,2.37,-0.57,-10,0,-l*12),"head")
+            node("Interior rosa",V(0.15,0.94,0.12),RGB(224,158,153),cf(l*0.28,2.36,-0.73,-10,0,-l*12),"head")
+            local eye=node("Olho",V(0.24,0.26,0.2),RGB(99,67,46),cf(l*0.35,1.64,-0.91),"head")
+            table.insert(olhos,eye)
+            node("Pupila",V(0.13,0.17,0.12),preto,cf(l*0.40,1.64,-0.96),"head")
+            node("Reflexo",V(0.06,0.06,0.06),RGB(255,255,255),cf(l*0.44,1.70,-1.0),"head")
+        end
+    else
+        node("Torax",V(1.55,1.25,2.54),cor,cf(0,1.7,-0.04),"body")
+        node("Ancas",V(1.41,1.19,1.48),cor,cf(0,1.66,0.94),"body")
+        node("Ombros",V(1.65,1.5,1.35),cor,cf(0,1.8,-0.83),"body")
+        node("Peito",V(1.25,1.31,1.28),claro,cf(0,1.63,-1.05),"body")
+        node("Dorso",V(1.14,0.55,2.7),escuro,cf(0,2.12,0.08),"body")
+        node("Pescoco",V(1.16,1.35,1.27),cor,cf(0,2.12,-1.1,17),"head")
+        node("Crina",V(1.29,1.13,1.12),alfa and escuro or cor,cf(0,2.2,-1.18),"head")
+        node("Cabeca",V(1.39,1.15,1.42),cor,cf(0,2.43,-1.71),"head")
+        node("Focinho",V(0.83,0.57,onca and 0.81 or 1.03),claro,cf(0,2.24,-2.30),"head")
+        node("Mandibula",V(0.72,0.25,0.86),escuro,cf(0,2.02,-2.28),"jaw")
+        node("Nariz",V(0.58,0.32,0.36),preto,cf(0,2.27,-2.76),"head")
+        node("Brilho nariz",V(0.23,0.08,0.06),RGB(120,128,131),cf(-0.08,2.39,-2.91),"head")
+        for _,l in ipairs({-1,1}) do
+            node("Bochecha",V(0.48,0.64,0.88),claro,cf(l*0.51,2.28,-1.82,0,0,l*13),"head")
+            node("Tufo de pelo",V(0.36,0.75,0.7),cor,cf(l*0.49,2.3,-1.43,0,0,l*20),"head",nil,"WedgePart")
+            if onca then
+                node("Orelha redonda",V(0.52,0.5,0.38),escuro,cf(l*0.51,3.03,-1.63),"head")
+                node("Interior",V(0.3,0.29,0.16),claro,cf(l*0.51,3.04,-1.81),"head")
+                for j=1,7 do
+                    node("Roseta",V(0.09,0.24+(j%2)*0.12,0.28),escuro,
+                        cf(l*(0.68-(j%3)*0.04),1.6+(j%3)*0.22,-0.92+j*0.32,0,0,j*21),"body")
+                end
+            else
+                node("Orelha triangular",V(0.48,0.83,0.38),cor,cf(l*0.48,3.1,-1.55,0,0,-l*15),"head",nil,"WedgePart")
+                node("Interior orelha",V(0.26,0.52,0.18),escuro,cf(l*0.48,3.1,-1.78,0,0,-l*15),"head")
+            end
+            local eye=node("Olho",V(0.29,0.27,0.24),alfa and RGB(104,224,255) or RGB(240,181,56),
+                cf(l*0.48,2.53,-2.18),"head")
+            table.insert(olhos,eye)
+            node("Pupila",V(0.13,0.18,0.13),preto,cf(l*0.48,2.53,-2.29),"head")
+            node("Reflexo",V(0.065,0.065,0.065),RGB(255,255,255),cf(l*0.52,2.59,-2.35),"head")
+        end
+        node("Rabo base",V(0.53,0.55,1.14),cor,cf(0,1.84,1.73,-16),"tail")
+        node("Rabo meio",V(0.43,0.46,0.96),cor,cf(0,1.75,2.57,20),"tail")
+        node("Rabo ponta",V(0.35,0.35,0.58),escuro,cf(0,1.55,3.11,24),"tail")
+    end
+
+    -- Coxas, canelas e pés separados; proporções por espécie
+    local legY=cervo and 2.05 or coelho and 0.86 or 1.48
+    local legX=cervo and 0.37 or coelho and 0.39 or 0.54
+    local front=cervo and -0.8 or coelho and -0.43 or -1.0
+    local back=cervo and 0.8 or coelho and 0.67 or 0.95
+    local i=0
+    for _,x in ipairs({-legX,legX}) do
+        for _,z in ipairs({front,back}) do
+            i+=1 local gr="leg"..i piv(gr,x,legY,z)
+            local largo=cervo and 0.24 or coelho and (z&gt;0 and 0.49 or 0.28) or 0.44
+            node("Coxa",V(largo,legY*0.62,largo*1.25),cor,
+                cf(x,legY*0.79,z, z&gt;0 and -12 or 8),gr)
+            node("Canela",V(largo*0.65,legY*0.67,largo*0.79),escuro,
+                cf(x,legY*0.36,z+0.08,z&gt;0 and 12 or -5),gr)
+            node("Pe",V(largo*1.08,0.24,largo*1.5),cervo and preto or claro,
+                cf(x,0.13,z-0.11),gr)
+        end
+    end
+    return {g=g,root=root,nodes=nodes,olhos=olhos,piv=pivots,s=escala,altura=altura,
+        tipo=tipo,fase=0,ancora=ancora}
+end
+
+-- Poses explícitas: o root lógico determina a posição,
+-- as patas se movem independentemente de física/streaming.
+local function redor(p,rot) return C(p)*rot*C(-p) end
+local function anim(a,dt,t,vel,estado,hit,ataque)
+    if not a or not a.g.Parent then return end
+    local andar=math.clamp(vel/15,0,1)
+    local repouso=estado=="Descansar"
+    local bebe=estado=="Beber" or estado=="Pastar" or estado=="Comer"
+    local nada=estado=="Nadar"
+    a.fase+=dt*(5+vel*0.5)*andar
+    local coelho=a.tipo=="Coelho"
+    local bob=math.sin(a.fase*2)*(coelho and 0.17 or 0.055)*andar+math.sin(t*2)*0.025
+    if repouso then bob-=0.55 end
+    if nada then bob+=0.85 end
+    local head=C(0,bebe and -0.27 or 0,ataque and -0.24 or 0)*
+        redor(a.piv.head,CFrame.Angles(bebe and -0.46 or ataque and -0.22 or math.sin(t*2)*0.04,0,0))
+    local tail=redor(a.piv.tail,CFrame.Angles(0,math.sin(t*(repouso and 3 or 6))*0.31,0))
+    local jaw=redor(a.piv.jaw,CFrame.Angles(ataque and -0.46 or bebe and math.sin(t*12)*0.07 or 0,0,0))
+    local base=a.root.CFrame
+    for _,n in ipairs(a.nodes) do
+        local f=n.base
+        if n.grupo=="head" then f=head*f
+        elseif n.grupo=="jaw" then f=head*jaw*f
+        elseif n.grupo=="tail" then f=tail*f
+        elseif string.sub(n.grupo,1,3)=="leg" then
+            local i=tonumber(string.sub(n.grupo,4)) or 1
+            local phase=(i==1 or i==4) and 0 or math.pi
+            if coelho then phase=i%2==0 and math.pi or 0 end
+            local ang=repouso and (i%2==0 and 1.05 or -0.9) or math.sin(a.fase+phase)*0.65*andar
+            f=redor(a.piv[n.grupo],CFrame.Angles(ang,0,0))*f
+        end
+        local pos=f.Position*a.s+V(0,bob*a.s-a.altura,0)
+        local cf=C(pos)*f.Rotation
+        if n.j then n.j.C0=cf else n.p.CFrame=base*cf end
+        if n.grupo=="body" then
+            local col=hit and n.cor:Lerp(RGB(255,92,70),0.52) or n.cor
+            if n.p.Color~=col then n.p.Color=col end
+        end
+    end
+    for _,o in ipairs(a.olhos) do
+        local mat=noite and Enum.Material.Neon or Enum.Material.SmoothPlastic
+        if o.Material~=mat then o.Material=mat end
+    end
+end
+
+-- Avatar invisível e evolução visual, preservando natação e controles
+local function ocultar(a)
+    if a.Name=="LoboVisual" or a:FindFirstAncestor("LoboVisual") then return end
+    if a:IsA("BasePart") or a:IsA("Decal") or a:IsA("Texture") then a.Transparency=1 end
+end
+local function atualizaLobo(pl)
+    local c,h,r=vivo(pl) if not r then return end
+    local e,i=etapa(pl)
+    if visuais[pl] and visuais[pl].g.Parent==c and visuais[pl].estagio==i then return end
+    if visuais[pl] and visuais[pl].g.Parent then visuais[pl].g:Destroy() end
+    local altura=r.Size.Y/2+h.HipHeight
+    if h.RigType==Enum.HumanoidRigType.R6 then
+        local a=c:FindFirstChild("Left Leg") altura+=a and a.Size.Y or 2
+    end
+    local v=arte(r,c,"Lobo",e.s,altura,e.cor,i==4,false)
+    v.estagio=i visuais[pl]=v
+end
+local function jogador(pl)
+    if perfis[pl] then return end
+    perfis[pl]={visitados={},carregado=false}
+    pl:SetAttribute("XP",0) pl:SetAttribute("Nivel",1) pl:SetAttribute("Estagio","Filhote")
+    pl:SetAttribute("Bando",0) pl:SetAttribute("Ordem","Seguir") pl.RespawnLocation=spawn
+    local function nascer(c)
+        local h=c:WaitForChild("Humanoid") c:WaitForChild("HumanoidRootPart")
+        pl:SetAttribute("Fome",100) pl:SetAttribute("Sede",100) pl:SetAttribute("Correndo",false)
+        h.WalkSpeed=etapa(pl).vel h.AutoRotate=true
+        h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+        for _,a in ipairs(c:GetDescendants()) do ocultar(a) end
+        c.DescendantAdded:Connect(ocultar) atualizaLobo(pl)
+    end
+    pl.CharacterAdded:Connect(nascer)
+    if pl.Character then task.spawn(nascer,pl.Character) end
+    task.spawn(function()
+        if not store then return end
+        local ok,d=pcall(function() return store:GetAsync("p_"..pl.UserId) end)
+        if not pl.Parent or not perfis[pl] then return end
+        if ok then
+            if type(d)=="table" then
+                if type(d.Biomas)=="table" then for k in pairs(d.Biomas) do perfis[pl].visitados[k]=true end end
+                xp(pl,math.max(0,tonumber(d.XP) or 0))
+            end
+            perfis[pl].carregado=true
+        else warn("V6: DataStore indisponível; progresso nesta sessão") end
+    end)
+end
+P.PlayerAdded:Connect(jogador)
+for _,pl in ipairs(P:GetPlayers()) do jogador(pl) end
+
+-- Biomas, sobrevivência e XP
+local function bioma(x,z)
+    local n=math.noise(x/48,z/48,17)
+    local function s(a,b,v) local t=math.clamp((v-a)/(b-a),0,1) return t*t*(3-2*t) end
+    local rio=110+math.sin(z/100)*75+math.sin(z/55)*25
+    if s(40,300,x+n*60)*s(20,300,-z)&gt;0.48 or math.max(math.abs(x),math.abs(z))&gt;570 then return "Montanha" end
+    if math.abs(x-rio)&lt;34+math.noise(z/100,0,9)*8 then return "Praia" end
+    if s(30,260,x+n*60)*s(20,260,z)&gt;0.55 then return "Pantanal" end
+    if s(-140,80,-z+n*60)&gt;0.55 then return "Cerrado" end
+    return "Selva"
+end
+task.spawn(function()
+    local t=0
+    while task.wait(1) do
+        t+=1
+        for _,pl in ipairs(P:GetPlayers()) do
+            local _,h,r=vivo(pl)
+            if r and perfis[pl] then
+                local corr=pl:GetAttribute("Correndo") and r.AssemblyLinearVelocity.Magnitude&gt;10
+                somar(pl,"Fome",corr and -0.36 or -0.12)
+                somar(pl,"Sede",corr and -0.62 or -0.23)
+                local vazio=pl:GetAttribute("Fome")&lt;=0 or pl:GetAttribute("Sede")&lt;=0
+                local e=etapa(pl)
+                h.WalkSpeed=vazio and 11 or (pl:GetAttribute("Correndo") and e.vel+10 or e.vel)
+                if vazio then h:TakeDamage(3) end
+                local b=bioma(r.Position.X,r.Position.Z) pl:SetAttribute("Bioma",b)
+                if not perfis[pl].visitados[b] then perfis[pl].visitados[b]=true xp(pl,25) end
+                if t%60==0 then task.spawn(salvar,pl) end
+            end
+        end
+    end
+end)
+for _,a in ipairs(mapa.AguaPotavel:GetChildren()) do
+    prompt(a,"Beber","Água",13).Triggered:Connect(function(pl)
+        local c,_,r=vivo(pl)
+        if r and (r.Position-a.Position).Magnitude&lt;16 then
+            if somar(pl,"Sede",55)&gt;=5 then xp(pl,8) end
+            c:SetAttribute("BeberAte",os.clock()+1.4)
+        end
+    end)
+end
+
+-- IA usa chão lógico, não a altura do pivot visual
+local function perto(pos)
+    local alvo,dist,pl=nil,math.huge,nil
+    for _,j in ipairs(P:GetPlayers()) do
+        local _,_,r=vivo(j)
+        if r then local d=(r.Position-pos).Magnitude
+            if d&lt;dist then alvo,dist,pl=r.Position,d,j end
+        end
+    end return alvo,dist,pl
+end
+local function ponto(near,origem)
+    origem=origem or spawn.Position
+    for i=1,110 do
+        local x,z
+        if near then
+            local ang=R:NextNumber(0,6.28) local d=R:NextNumber(12,near==2 and 28 or 48)
+            x,z=origem.X+math.cos(ang)*d,origem.Z+math.sin(ang)*d
+        else x,z=R:NextNumber(-510,510),R:NextNumber(-510,510) end
+        local a=chao(x,z)
+        if livre(a,1.5) then
+            local _,dist=perto(a)
+            local min=near and 9 or 85
+            local separado=true
+            for _,s in pairs(animais) do if (s.pos-a).Magnitude&lt;4 then separado=false break end end
+            if dist&gt;min and separado then return a end
+        end
+    end
+end
+local function waypoint(s,raio)
+    for i=1,12 do
+        local ang=R:NextNumber(0,math.pi*2) local d=R:NextNumber(6,raio or 28)
+        local a=chao(s.pos.X+math.cos(ang)*d,s.pos.Z+math.sin(ang)*d)
+        if livre(a,1.2) and math.abs(a.Y-s.pos.Y)&lt;12 then return a end
+    end
+    return s.pos+V(R:NextNumber(-6,6),0,R:NextNumber(-6,6))
+end
+local function mudar(s,estado,dur)
+    s.estado=estado s.ate=os.clock()+dur
+    s.g:SetAttribute("Estado",estado)
+end
+local function andar(s,destino,vel,dt,salto)
+    local d=V(destino.X-s.pos.X,0,destino.Z-s.pos.Z)
+    if d.Magnitude&lt;0.25 or vel&lt;=0 then return 0 end
+    local dir=d.Unit
+    local step=math.min(d.Magnitude,vel*dt)
+    for _,ang in ipairs({0,35,-35,70,-70,112,-112,170}) do
+        local u=CFrame.Angles(0,math.rad(ang),0):VectorToWorldSpace(dir)
+        local nx,nz=s.pos.X+u.X*step,s.pos.Z+u.Z*step
+        local a=chao(nx,nz)
+        if a and a.Y&gt;13.2 and math.abs(a.Y-s.pos.Y)&lt;math.max(1.25,step*1.25)
+            and math.abs(nx)&lt;535 and math.abs(nz)&lt;535 then
+            local origem=s.pos+V(0,math.min(s.altura,1.3),0)
+            local lado=V(-u.Z,0,u.X)*(s.tipo=="Veado" and 0.5 or 0.38)
+            local livre1=not W:Raycast(origem+lado,u*(step+0.65),obst)
+            local livre2=not W:Raycast(origem-lado,u*(step+0.65),obst)
+            if livre1 and livre2 then
+                local anterior=s.pos
+                s.pos=a
+                local mistura=s.dir:Lerp(u,math.min(1,dt*7))
+                s.dir=horizontal(mistura)
+                s.dist+=(a-anterior).Magnitude
+                local ponto=a+V(0,s.altura+(salto or 0),0)
+                -- Esta é a posição física de todas as peças ancoradas.
+                s.root.CFrame=CFrame.lookAt(ponto,ponto+s.dir)
+                s.preso=0
+                return (a-anterior).Magnitude/dt
+            end
+        end
+    end
+    s.preso+=dt
+    if s.preso&gt;0.7 then s.destino=waypoint(s,25) end
+    if s.preso&gt;3 then
+        -- Procura um local próximo livre; evita ficar preso para sempre
+        local a=waypoint(s,12)
+        if livre(chao(a.X,a.Z),1.5) then
+            local p=chao(a.X,a.Z) s.pos=p
+            s.root.CFrame=C(p+V(0,s.altura,0))*s.root.CFrame.Rotation
+        end
+        s.preso=0
+    end
+    return 0
+end
+
+local function danoVisual(s,n)
+    s.hit=os.clock()+0.22
+    local b=Instance.new("BillboardGui")
+    b.Size=UDim2.fromOffset(82,42) b.StudsOffset=V(0,2.7,0)
+    b.AlwaysOnTop=true b.Adornee=s.root b.Parent=s.root
+    local t=Instance.new("TextLabel")
+    t.Size=UDim2.fromScale(1,1) t.BackgroundTransparency=1
+    t.Text="-"..math.floor(n) t.TextColor3=RGB(255,105,70)
+    t.TextStrokeTransparency=0.12 t.TextScaled=true t.Font=Enum.Font.GothamBlack t.Parent=b
+    Tween:Create(b,TweenInfo.new(0.6),{StudsOffset=V(0,4.5,0)}):Play()
+    Debris:AddItem(b,0.75)
+end
+local function carne(pos)
+    local a=parte(runtime,"Carne",V(1.4,0.65,1.1),RGB(167,79,58),C(pos),true)
+    local porcoes=3
+    prompt(a,"Comer","Carne",9).Triggered:Connect(function(pl)
+        local c,_,r=vivo(pl)
+        if not a.Parent or not r or (r.Position-a.Position).Magnitude&gt;11 then return end
+        if (pl:GetAttribute("Fome") or 100)&gt;=100 then return end
+        porcoes-=1
+        if somar(pl,"Fome",22)&gt;0 then xp(pl,12) end
+        c:SetAttribute("BeberAte",os.clock()+0.7)
+        if porcoes&lt;=0 then a:Destroy() else a.Size*=0.72 end
+    end)
+    Debris:AddItem(a,90)
+end
+local criar
+local function ferir(s,n,pl,origem)
+    if not s or not animais[s.g] or s.hp&lt;=0 then return false end
+    s.hp=math.max(0,s.hp-n)
+    s.g:SetAttribute("PV",s.hp)
+    danoVisual(s,n)
+    s.fuga=origem or s.pos+V(1,0,0)
+    s.fugaAte=os.clock()+5
+    if s.hp&lt;=0 then
+        local tipo=s.tipo
+        local pos=s.pos+V(0,0.5,0)
+        animais[s.g]=nil s.g:Destroy()
+        carne(pos)
+        if pl then xp(pl,tipo=="Onca" and 85 or tipo=="Veado" and 45 or 28) end
+        if tipo~="Onca" then task.delay(10,function() criar(tipo,false) end) end
+    end
+    return true
+end
+local function contar(pl)
+    local n=0 for _,s in pairs(animais) do if s.dono==pl then n+=1 end end
+    pl:SetAttribute("Bando",n) return n
+end
+local function alvoPerto(pos,lim,presasApenas)
+    local alvo=nil
+    for _,s in pairs(animais) do
+        if s.hp&gt;0 and (s.tipo=="Coelho" or s.tipo=="Veado" or (not presasApenas and s.tipo=="Onca")) then
+            local d=(s.pos+V(0,1.5,0)-pos).Magnitude
+            if d&lt;lim then alvo,lim=s,d end
+        end
+    end return alvo,lim
+end
+
+-- Gerador de NPCs: cada um nasce em posição válida e recebe estado Andar
+criar=function(tipo,near,origem,mae)
+    local a=ponto(near,origem)
+    if not a then
+        if not near then task.delay(5,function() criar(tipo,false) end) end
+        return nil
+    end
+    local escala=tipo=="Coelho" and 0.68 or tipo=="Veado" and 1.0 or tipo=="Onca" and 1.15 or 0.95
+    if mae then escala*=0.62 end
+    local cor=tipo=="Coelho" and RGB(155,134,117) or tipo=="Veado" and RGB(157,108,62)
+        or tipo=="Onca" and RGB(213,154,62) or RGB(108,115,123)
+    local altura=tipo=="Veado" and 2.4 or tipo=="Coelho" and 1.05 or 2.2
+    local g=modelo(tipo=="Lobo" and "LoboSelvagem" or tipo)
+    local root=parte(g,"Raiz",V(1,1,1),RGB(0,0,0),C(a+V(0,altura,0)),true)
+    root.Transparency=1 g.PrimaryPart=root
+    local vis=arte(root,g,tipo,escala,altura,cor,false,true)
+    local hp=tipo=="Coelho" and 45 or tipo=="Veado" and 80 or tipo=="Onca" and 130 or 100
+    local s={g=g,root=root,vis=vis,tipo=tipo,altura=altura,pos=a,dir=V(0,0,-1),hp=hp,
+        max=hp,mae=mae,dist=0,preso=0,ataque=0,hit=0,idle=0,pertoSpawn=near~=nil and near~=false,
+        fase=R:NextNumber(0,6.28)}
+    g:SetAttribute("Tipo",tipo)
+    g:SetAttribute("PV",hp) g:SetAttribute("PVMax",hp)
+    g:SetAttribute("Alvo",tipo~="Lobo")
+    animais[g]=s
+    s.destino=waypoint(s,22)
+    mudar(s,"Andar",R:NextNumber(3.5,6))
+    g.Parent=runtime
+    if tipo=="Lobo" then
+        s.prm=prompt(root,"Recrutar","Lobo selvagem",11)
+        s.prm.Triggered:Connect(function(pl)
+            local _,_,r=vivo(pl)
+            if not r or s.dono or contar(pl)&gt;=3 or (r.Position-root.Position).Magnitude&gt;13 then return end
+            s.dono=pl s.prm.Enabled=false g.Name="LoboCompanheiro"
+            s.slot=contar(pl) xp(pl,50)
+            mudar(s,"Seguir",10)
+        end)
+    end
+    return s
+end
+
+-- Conecta ataque imediatamente, antes da criação da fauna
+remote.OnServerEvent:Connect(function(pl,acao,valor)
+    local c,h,r=vivo(pl) if not r then return end
+    if acao=="Correr" and typeof(valor)=="boolean" then
+        pl:SetAttribute("Correndo",valor)
+        if (pl:GetAttribute("Fome") or 100)&gt;0 and (pl:GetAttribute("Sede") or 100)&gt;0 then
+            h.WalkSpeed=valor and etapa(pl).vel+10 or etapa(pl).vel
+        end
+    elseif acao=="Seguir" then pl:SetAttribute("Ordem","Seguir")
+    elseif acao=="Esperar" then pl:SetAttribute("Ordem","Esperar")
+    elseif acao=="Atacar" then
+        local t=os.clock()
+        if t-(ultimo[pl] or 0)&lt;0.55 then return end
+        ultimo[pl]=t c:SetAttribute("AtaqueAte",t+0.31)
+        local s=alvoPerto(r.Position,10.5,false)
+        if s then
+            ferir(s,etapa(pl).dano,pl,r.Position)
+            remote:FireClient(pl,"Acerto")
+        else remote:FireClient(pl,"Errou") end
+    end
+end)
+print("V6 SERVIDOR: combate e controles conectados")
+
+-- Fauna diversa próxima ao spawn: coelhos, veados e lobos
+local inicial={}
+local function seguro(tipo,near,origem,mae)
+    local ok,s=pcall(criar,tipo,near,origem,mae)
+    if not ok then warn("V6 spawn de "..tipo..": "..tostring(s)) return nil end
+    return s
+end
+local function gerar()
+    for _,tipo in ipairs({"Coelho","Coelho","Veado","Veado","Lobo","Lobo","Lobo"}) do
+        local s=seguro(tipo,true)
+        if s then table.insert(inicial,s) end
+    end
+    -- Filhotes seguem a mãe, além dos adultos explorando
+    for _,s in ipairs(inicial) do
+        if s.tipo=="Coelho" or s.tipo=="Veado" then seguro(s.tipo,2,s.pos,s) end
+    end
+    for i=1,13 do seguro(i%3==0 and "Veado" or "Coelho",false) end
+    for i=1,5 do seguro("Lobo",false) end
+    seguro("Onca",false)
+    local total=0 for _ in pairs(animais) do total+=1 end
+    print("V6 NPCs criados:",total," | adultos próximos ao spawn:",#inicial)
+    task.delay(10,function()
+        local mov=0
+        for _,s in ipairs(inicial) do if s.dist&gt;=2 then mov+=1 end end
+        print("V6 DIAGNÓSTICO 10s: NPCs próximos que andaram pelo menos 2 studs:",mov,"/",#inicial)
+    end)
+end
+
+-- Estados: pastar, beber, andar, descansar, brincar, fugir e caçar
+local function aguaPerto(s)
+    local a,dist=nil,75
+    for _,f in ipairs(mapa.AguaPotavel:GetChildren()) do
+        local d=(f.Position-s.pos).Magnitude
+        if d&lt;dist then
+            -- Procura chão seco próximo à água, não manda a presa afundar.
+            local dir=horizontal(s.pos-f.Position)
+            for off=6,20,4 do
+                local p=chao(f.Position.X+dir.X*off,f.Position.Z+dir.Z*off)
+                if livre(p,1) then a,dist=p,d break end
+            end
+        end
+    end
+    return a
+end
+local function ameaca(s,radius)
+    local pos,d=perto(s.pos)
+    if not pos then d=math.huge end
+    for _,o in pairs(animais) do
+        if o~=s and (o.tipo=="Onca" or o.tipo=="Lobo") then
+            local dist=(o.pos-s.pos).Magnitude
+            if dist&lt;d then pos,d=o.pos,dist end
+        end
+    end
+    return d&lt;radius and pos or nil
+end
+local function decidir(s)
+    local n=os.clock()
+    if s.tipo=="Coelho" or s.tipo=="Veado" then
+        local perigo=s.fugaAte and s.fugaAte&gt;n and s.fuga or ameaca(s,noite and 43 or 29)
+        if perigo then
+            local dir=horizontal(s.pos-perigo)
+            s.destino=s.pos+dir*32 mudar(s,"Fugir",2)
+            return s.tipo=="Veado" and 16 or 12,0
+        elseif s.mae and animais[s.mae.g] and (s.mae.pos-s.pos).Magnitude&gt;5 then
+            s.destino=s.mae.pos mudar(s,"Seguir",2) return 11,0
+        end
+    elseif s.tipo=="Onca" then
+        local pos,d,pl=perto(s.pos)
+        if noite then
+            local presa,dp=alvoPerto(s.pos,70,true)
+            if pos and d&lt;90 and (not presa or d&lt;dp) then
+                s.destino=pos mudar(s,"Cacar",1)
+                if d&lt;5.5 then
+                    if n-s.ataque&gt;1.3 then
+                        local _,h=vivo(pl) if h then h:TakeDamage(12) end
+                        s.ataque=n
+                    end return 0,0
+                end return 22,0
+            elseif presa then
+                s.destino=presa.pos mudar(s,"Cacar",1)
+                if dp&lt;4.5 then if n-s.ataque&gt;1.3 then ferir(presa,25,nil,s.pos) s.ataque=n end return 0,0 end
+                return 17,0
+            end
+        elseif pos and d&lt;50 then
+            s.destino=s.pos+horizontal(s.pos-pos)*35 mudar(s,"Fugir",2) return 20,0
+        end
+    elseif s.dono then
+        local c,h,r=vivo(s.dono)
+        if not r or s.dono:GetAttribute("Ordem")=="Esperar" then
+            s.idle+=0.1 mudar(s,s.idle&gt;3 and "Descansar" or "Esperar",1) return 0,0
+        end
+        local presa=alvoPerto(r.Position,28,true)
+        if presa then
+            s.destino=presa.pos mudar(s,"Cacar",1)
+            if (s.pos-presa.pos).Magnitude&lt;4.5 then
+                if n-s.ataque&gt;0.9 then ferir(presa,20,s.dono,s.pos) s.ataque=n end
+                return 0,0
+            end return 21,0
+        end
+        local ix=s.slot or 1
+        local dest=(r.CFrame*C((ix-2)*3.4,0,5+ix)).Position
+        if (dest-s.pos).Magnitude&gt;5.5 then
+            s.idle=0 s.destino=dest mudar(s,"Seguir",1)
+            return math.clamp((dest-s.pos).Magnitude*1.9,12,31),0
+        end
+        s.idle+=0.1
+        if s.idle&gt;2 and math.sin(n*0.7+s.fase)&gt;0.985 then
+            s.destino=s.pos+r.CFrame.RightVector*4 mudar(s,"Brincar",1)
+            return 5,math.abs(math.sin(n*10))*0.6
+        end
+        mudar(s,s.idle&gt;5 and "Descansar" or "Esperar",1) return 0,0
+    end
+
+    if n&gt;s.ate or (s.estado=="Andar" and (s.destino-s.pos).Magnitude&lt;1.5)
+        or s.estado=="Fugir" or s.estado=="Cacar" then
+        local sorte=R:NextNumber()
+        if sorte&lt;0.52 then s.destino=waypoint(s,24) mudar(s,"Andar",R:NextNumber(4,7))
+        elseif sorte&lt;0.68 then mudar(s,"Pastar",R:NextNumber(2,4))
+        elseif sorte&lt;0.81 then mudar(s,"Descansar",R:NextNumber(2,5))
+        elseif sorte&lt;0.9 then s.destino=waypoint(s,10) mudar(s,"Brincar",2)
+        else
+            local a=aguaPerto(s)
+            if a then s.destino=a mudar(s,"IrBeber",8)
+            else s.destino=waypoint(s,22) mudar(s,"Andar",4) end
+        end
+    end
+    if s.estado=="IrBeber" then
+        if (s.destino-s.pos).Magnitude&lt;2.5 then mudar(s,"Beber",3) return 0,0 end
+        return 6,0
+    end
+    if s.estado=="Andar" then return s.tipo=="Coelho" and 4.5 or 5.5,0 end
+    if s.estado=="Brincar" then return 5,math.abs(math.sin(n*10))*0.55 end
+    return 0,0
+end
+
+-- Pássaros com corpo, pescoço, asas, olhos, bico e cauda
+for i,a in ipairs(mapa.Poleiros:GetChildren()) do
+    if #aves&gt;=14 then break end
+    local g=modelo("Passaro")
+    local cor=i%2==0 and RGB(42,150,126) or RGB(55,112,190)
+    local body=parte(g,"Corpo",V(0.66,0.66,1.2),cor,C(),true)
+    g.PrimaryPart=body
+    parte(g,"Peito",V(0.57,0.56,0.68),RGB(231,215,152),C(0,-0.12,-0.32),true)
+    parte(g,"Cabeca",V(0.52,0.54,0.62),cor,C(0,0.3,-0.55),true)
+    parte(g,"Bico",V(0.26,0.22,0.42),RGB(249,181,58),C(0,0.24,-0.92),true,nil,"WedgePart")
+    local asas={}
+    for _,l in ipairs({-1,1}) do
+        parte(g,"Olho",V(0.1,0.11,0.09),RGB(23,26,29),C(l*0.23,0.34,-0.73),true)
+        parte(g,"Reflexo",V(0.04,0.04,0.04),RGB(255,255,255),C(l*0.27,0.37,-0.77),true)
+        local a1=parte(g,"Asa",V(0.9,0.16,0.66),cor,C(l*0.66,0,0),true)
+        local a2=parte(g,"Penas",V(0.94,0.13,0.46),RGB(30,67,100),C(l*1.35,0,0.02),true)
+        asas[l]={a1,a2}
+        parte(g,"Cauda",V(0.21,0.12,0.8),cor,C(l*0.17,0,0.8)*CFrame.Angles(0,l*0.2,0),true)
+        parte(g,"Pe",V(0.12,0.16,0.22),RGB(107,76,40),C(l*0.19,-0.39,0),true)
+    end
+    local pos=a.Value+V(0,0.53,0)
+    g:PivotTo(C(pos)) g.Parent=runtime
+    table.insert(aves,{g=g,pos=pos,asas=asas,fase=i*2})
+end
+for i=1,24 do
+    local z=i&lt;=12 and spawn.Position.Z+R:NextNumber(-45,45) or R:NextNumber(-480,480)
+    local x=i&lt;=12 and spawn.Position.X+R:NextNumber(-45,45) or 140+math.sin(z/100)*75
+    local a=chao(x,z)
+    if a then
+        local v=parte(runtime,"Vagalume",V(0.18,0.18,0.18),RGB(237,255,112),C(a),true)
+        v.Material=Enum.Material.Neon v.Transparency=1
+        table.insert(lumes,{p=v,pos=a+V(0,2.7,0),fase=i})
+    end
+end
+
+-- Loop em duas frequências: jogadores responsivos, fauna moderada.
+-- Falha de um animal é isolada; o ataque continua funcionando.
+local t,acc,aJog=0,0,0
+local hora=16.5 local noiteAnterior=false
+Run.Heartbeat:Connect(function(dt)
+    t+=dt acc+=dt aJog+=dt hora=(hora+dt*24/360)%24
+    noite=hora&gt;=18.5 or hora&lt;6
+    if aJog&gt;=0.045 then
+        local delta=aJog aJog=0
+        for _,pl in ipairs(P:GetPlayers()) do
+            local c,h,r=vivo(pl)
+            if r then
+                local ok,err=pcall(function()
+                    atualizaLobo(pl)
+                    local pos=r.Position
+                    if math.abs(pos.X)&gt;635 or math.abs(pos.Z)&gt;635 or pos.Y&lt; -25 then
+                        c:PivotTo(spawn.CFrame*C(0,5,0)) r.AssemblyLinearVelocity=V(0,0,0)
+                    end
+                    local vel=r.AssemblyLinearVelocity
+                    local beber=(c:GetAttribute("BeberAte") or 0)&gt;os.clock()
+                    local atacar=(c:GetAttribute("AtaqueAte") or 0)&gt;os.clock()
+                    anim(visuais[pl],delta,t,V(vel.X,0,vel.Z).Magnitude,
+                        h:GetState()==Enum.HumanoidStateType.Swimming and "Nadar" or beber and "Beber" or "Andar",false,atacar)
+                end)
+                if not ok and not pl:GetAttribute("AvisoVisual") then
+                    pl:SetAttribute("AvisoVisual",true) warn("V6 visual:",err)
+                end
+            end
+        end
+    end
+    if acc&lt;0.1 then return end
+    local delta=math.min(acc,0.25) acc=0
+    L.ClockTime=hora
+    local luz=math.clamp(math.sin((hora-6)/24*math.pi*2)*1.6,0,1)
+    L.Brightness=0.8+1.8*luz
+    L.OutdoorAmbient=RGB(65,83,121):Lerp(RGB(130,145,137),luz)
+    mapa:SetAttribute("Hora",hora) mapa:SetAttribute("Noite",noite)
+    if noite and not noiteAnterior then
+        for _,pl in ipairs(P:GetPlayers()) do
+            local _,_,r=vivo(pl)
+            if r then
+                local existe=false
+                for _,s in pairs(animais) do if s.tipo=="Onca" and (s.pos-r.Position).Magnitude&lt;130 then existe=true end end
+                if not existe then
+                    for g,s in pairs(animais) do if s.tipo=="Onca" then animais[g]=nil g:Destroy() end end
+                    seguro("Onca",true,r.Position+V(40,0,0))
+                end
+                break
+            end
+        end
+    end
+    noiteAnterior=noite
+
+    for g,s in pairs(animais) do
+        if not g.Parent then animais[g]=nil continue end
+        local ok,err=pcall(function()
+            local vel,salto=decidir(s)
+            local real=andar(s,s.destino,vel,delta,salto)
+            anim(s.vis,delta,t,real,s.estado,(s.hit or 0)&gt;os.clock(),os.clock()-s.ataque&lt;0.3)
+        end)
+        if not ok and not s.erro then
+            s.erro=true warn("V6 IA "..s.tipo..": "..tostring(err))
+        end
+    end
+    for _,a in ipairs(aves) do
+        local ciclo=(t+a.fase)%30 local pos,voo
+        if ciclo&lt;6 then pos=a.pos voo=false
+        elseif ciclo&lt;10 then pos=a.pos:Lerp(a.pos+V(17,8,0),(ciclo-6)/4) voo=true
+        elseif ciclo&lt;25 then local ang=(ciclo-10)/15*6.28
+            pos=a.pos+V(math.cos(ang)*17,8+math.sin(ang)*3,math.sin(ang)*17) voo=true
+        else pos=(a.pos+V(17,8,0)):Lerp(a.pos,(ciclo-25)/5) voo=true end
+        local d=pos-a.g:GetPivot().Position d=V(d.X,0,d.Z)
+        local cf=d.Magnitude&gt;0.05 and CFrame.lookAt(pos,pos+d) or C(pos)
+        a.g:PivotTo(cf)
+        for _,l in ipairs({-1,1}) do
+            local flap=voo and math.sin(t*20)*0.68 or -0.85
+            local asa=cf*C(l*0.32,0,0)*CFrame.Angles(0,0,l*flap)
+            a.asas[l][1].CFrame=asa*C(l*0.48,0,0)
+            a.asas[l][2].CFrame=asa*C(l*1.12,0,0.08)
+        end
+    end
+    for _,v in ipairs(lumes) do
+        v.p.Transparency=noite and (math.sin(t*3+v.fase)&gt;0 and 0.05 or 0.65) or 1
+        if noite then v.p.Position=v.pos+V(math.sin(t+v.fase)*2,math.sin(t*1.5+v.fase),math.cos(t+v.fase)*2) end
+    end
+end)
+task.spawn(gerar)
+P.PlayerRemoving:Connect(function(pl)
+    salvar(pl) perfis[pl]=nil visuais[pl]=nil ultimo[pl]=nil
+    for _,s in pairs(animais) do if s.dono==pl then
+        s.dono=nil s.g.Name="LoboSelvagem"
+        if s.prm then s.prm.Enabled=true end
+    end end
+end)
+game:BindToClose(function() for _,pl in ipairs(P:GetPlayers()) do salvar(pl) end end)
+print("V6 pronta: IA ancorada, sobrevivência, evolução e combate")
+
+]==]
+    S.Parent=SSS
+
+    -- CLIENTE: HUD e comandos
+    local CL=Instance.new("LocalScript") CL.Name="SelvaViva_LoboControle"
+    CL.Source=[==[
+local pl=game.Players.LocalPlayer
+local UIS=game:GetService("UserInputService")
+local evento=game.ReplicatedStorage:WaitForChild("SelvaViva_Acao")
+local gui=Instance.new("ScreenGui") gui.Name="SelvaViva_HUD" gui.ResetOnSpawn=false
+gui.Parent=pl:WaitForChild("PlayerGui")
+local painel=Instance.new("Frame") painel.Size=UDim2.fromOffset(228,174)
+painel.AnchorPoint=Vector2.new(1,0) painel.Position=UDim2.new(1,-15,0,65)
+painel.BackgroundColor3=Color3.fromRGB(21,36,31) painel.BackgroundTransparency=0.16 painel.Parent=gui
+Instance.new("UICorner",painel).CornerRadius=UDim.new(0,12)
+local function label(pai,txt,dim,pos,tam)
+    local a=Instance.new("TextLabel") a.Size=dim a.Position=pos
+    a.Text=txt a.TextSize=tam a.Font=Enum.Font.GothamBold
+    a.TextColor3=Color3.new(1,1,1) a.BackgroundTransparency=1 a.Parent=pai return a
+end
+local function barra(nome,y,cor)
+    local fundo=Instance.new("Frame") fundo.Size=UDim2.new(1,-20,0,25)
+    fundo.Position=UDim2.fromOffset(10,y) fundo.BackgroundColor3=Color3.fromRGB(45,55,48)
+    fundo.ClipsDescendants=true fundo.Parent=painel
+    Instance.new("UICorner",fundo).CornerRadius=UDim.new(0,7)
+    local fill=Instance.new("Frame") fill.Size=UDim2.fromScale(1,1)
+    fill.BackgroundColor3=cor fill.BorderSizePixel=0 fill.Parent=fundo
+    Instance.new("UICorner",fill).CornerRadius=UDim.new(0,7)
+    local txt=label(fundo,"",UDim2.fromScale(1,1),UDim2.fromScale(0,0),12)
+    local function atualizar()
+        local v=pl:GetAttribute(nome) or (nome=="XP" and 0 or 100)
+        local vis=nome=="XP" and v%100 or v
+        fill.Size=UDim2.fromScale(vis/100,1)
+        fill.BackgroundColor3=(nome~="XP" and v&lt;=20) and Color3.fromRGB(235,72,59) or cor
+        txt.Text=string.upper(nome).." "..math.floor(vis)..(nome=="XP" and "/100" or "%")
+    end
+    pl:GetAttributeChangedSignal(nome):Connect(atualizar) atualizar()
+end
+local nivel=label(painel,"",UDim2.new(1,0,0,24),UDim2.fromOffset(0,0),14)
+barra("Fome",27,Color3.fromRGB(220,149,47))
+barra("Sede",56,Color3.fromRGB(48,160,225))
+barra("XP",85,Color3.fromRGB(104,204,112))
+local bando=label(painel,"",UDim2.new(1,0,0,25),UDim2.fromOffset(0,112),12)
+local aviso=label(painel,"",UDim2.new(1,-4,0,25),UDim2.fromOffset(2,140),12)
+aviso.TextColor3=Color3.fromRGB(255,220,115)
+local banner=label(gui,"",UDim2.fromOffset(300,30),UDim2.new(0.5,-150,0,104),14)
+banner.BackgroundColor3=Color3.fromRGB(33,86,62) banner.Visible=false
+Instance.new("UICorner",banner).CornerRadius=UDim.new(0,14)
+local ultimo=pl:GetAttribute("Estagio") or "Filhote"
+local seq=0
+local function hud()
+    local e=pl:GetAttribute("Estagio") or "Filhote"
+    nivel.Text=e.." | Nível "..(pl:GetAttribute("Nivel") or 1)
+    bando.Text="Bando "..(pl:GetAttribute("Bando") or 0).."/3 | "..(pl:GetAttribute("Ordem") or "Seguir")
+    local f,s=pl:GetAttribute("Fome") or 100,pl:GetAttribute("Sede") or 100
+    aviso.Text=(f&lt;=0 or s&lt;=0) and "PERDENDO VIDA!" or
+        (s&lt;=20 and "Procure água!" or (f&lt;=20 and "Precisa caçar!" or (pl:GetAttribute("Bioma") or "Selva")))
+    if e~=ultimo then
+        ultimo=e seq+=1 local token=seq
+        banner.Text="Evoluiu: "..e banner.BackgroundTransparency=0.1 banner.Visible=true
+        task.delay(2.5,function() if seq==token then banner.Visible=false end end)
+    end
+end
+for _,n in ipairs({"Estagio","Nivel","Bando","Ordem","Fome","Sede","Bioma"}) do
+    pl:GetAttributeChangedSignal(n):Connect(hud)
+end
+hud()
+local function camera(c)
+    local h=c:WaitForChild("Humanoid") h.CameraOffset=Vector3.new(0,-0.9,0)
+    if workspace.CurrentCamera then workspace.CurrentCamera.CameraSubject=h end
+    evento:FireServer("Correr",false)
+end
+pl.CharacterAdded:Connect(camera)
+if pl.Character then task.spawn(camera,pl.Character) end
+
+-- Ataque independente do gameProcessed do mouse; não dispara escrevendo no chat
+local CAS=game:GetService("ContextActionService")
+local Run=game:GetService("RunService")
+local ataque=Instance.new("TextButton")
+ataque.Name="Atacar"
+ataque.Size=UDim2.fromOffset(112,58)
+ataque.AnchorPoint=Vector2.new(1,1)
+ataque.Position=UDim2.new(1,-18,1,-110)
+ataque.Text="ATACAR • F"
+ataque.TextSize=16
+ataque.Font=Enum.Font.GothamBlack
+ataque.TextColor3=Color3.new(1,1,1)
+ataque.BackgroundColor3=Color3.fromRGB(166,65,46)
+ataque.Parent=gui
+Instance.new("UICorner",ataque).CornerRadius=UDim.new(0,18)
+
+local alvoTxt=label(gui,"Sem alvo no alcance",UDim2.fromOffset(215,31),UDim2.new(0.5,-107,1,-75),13)
+alvoTxt.BackgroundColor3=Color3.fromRGB(25,36,29)
+alvoTxt.BackgroundTransparency=0.22
+Instance.new("UICorner",alvoTxt).CornerRadius=UDim.new(0,9)
+local destaque=Instance.new("Highlight")
+destaque.Name="AlvoLocal"
+destaque.FillColor=Color3.fromRGB(255,187,71)
+destaque.FillTransparency=0.82
+destaque.OutlineColor=Color3.fromRGB(255,221,130)
+destaque.OutlineTransparency=0.15
+destaque.DepthMode=Enum.HighlightDepthMode.Occluded
+destaque.Enabled=false
+destaque.Parent=workspace
+
+local ultima=0
+local function morder()
+    if UIS:GetFocusedTextBox() then return end
+    if os.clock()-ultima&lt;0.2 then return end
+    ultima=os.clock()
+    evento:FireServer("Atacar")
+    ataque.BackgroundColor3=Color3.fromRGB(240,115,63)
+    task.delay(0.17,function() ataque.BackgroundColor3=Color3.fromRGB(166,65,46) end)
+end
+ataque.Activated:Connect(morder)
+CAS:BindActionAtPriority("SelvaVivaAtacar",function(_,estado)
+    if estado==Enum.UserInputState.Begin then morder() end
+    return Enum.ContextActionResult.Pass
+end,false,Enum.ContextActionPriority.High.Value,Enum.KeyCode.F,Enum.UserInputType.MouseButton1)
+UIS.InputBegan:Connect(function(i,processado)
+    if i.KeyCode==Enum.KeyCode.F or i.UserInputType==Enum.UserInputType.MouseButton1 then
+        morder()
+        return
+    end
+    if processado or UIS:GetFocusedTextBox() then return end
+    if i.KeyCode==Enum.KeyCode.LeftShift then evento:FireServer("Correr",true)
+    elseif i.KeyCode==Enum.KeyCode.G then evento:FireServer("Seguir")
+    elseif i.KeyCode==Enum.KeyCode.H then evento:FireServer("Esperar") end
+end)
+UIS.InputEnded:Connect(function(i)
+    if i.KeyCode==Enum.KeyCode.LeftShift then evento:FireServer("Correr",false) end
+end)
+UIS.WindowFocusReleased:Connect(function() evento:FireServer("Correr",false) end)
+
+-- Resposta do servidor confirma acerto real, não um ataque fictício
+local retornoAte=0
+evento.OnClientEvent:Connect(function(acao)
+    if acao=="Acerto" then
+        alvoTxt.Text="ACERTOU!"
+        alvoTxt.TextColor3=Color3.fromRGB(255,222,84)
+        retornoAte=os.clock()+0.32
+    elseif acao=="Errou" then
+        alvoTxt.Text="Chegue mais perto!"
+        alvoTxt.TextColor3=Color3.fromRGB(255,147,111)
+        retornoAte=os.clock()+0.32
+    end
+end)
+local acum=0
+Run.Heartbeat:Connect(function(dt)
+    acum+=dt if acum&lt;0.12 then return end acum=0
+    local c=pl.Character local r=c and c:FindFirstChild("HumanoidRootPart")
+    local mapa=workspace:FindFirstChild("SelvaViva_Mapa")
+    local fauna=mapa and mapa:FindFirstChild("AnimaisVivos")
+    local melhor,dist=nil,10.5
+    if r and fauna then
+        for _,g in ipairs(fauna:GetChildren()) do
+            if g:IsA("Model") and g:GetAttribute("Alvo") and (g:GetAttribute("PV") or 0)&gt;0 and g.PrimaryPart then
+                local d=(g.PrimaryPart.Position-r.Position).Magnitude
+                if d&lt;dist then melhor,dist=g,d end
+            end
+        end
+    end
+    destaque.Adornee=melhor destaque.Enabled=melhor~=nil
+    if os.clock()&gt;=retornoAte then
+        alvoTxt.Text=melhor and ((melhor:GetAttribute("Tipo") or melhor.Name).."  ♥ "..math.ceil(melhor:GetAttribute("PV") or 0).."/"..(melhor:GetAttribute("PVMax") or 0)) or "Sem alvo no alcance"
+        alvoTxt.TextColor3=melhor and Color3.fromRGB(255,221,130) or Color3.fromRGB(216,225,216)
+    end
+end)
+
+]==]
+    CL.Parent=SPS
+    print("SELVA VIVA V6 PRONTA | 1280 x 1280 | 5 biomas")
+    print("Árvores:",arvores,"Gigantes:",gigantes,"Palmeiras:",palmas,
+        "Rochas:",rochas,"Plantas:",plantas,"Fontes:",aguas,"Peças:",pecas)
+    print("F5: sobrevivência, XP, bando, IA nova, ataque e ciclo dia/noite")
+end
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV7</string><ProtectedString name="Source">-- SELVA VIVA V7: lobby/economia/animais desbloqueaveis (base V6 do Nexo)
+-- Modelos mesh bonitos ainda em producao: equipar aplica atributo/stats, nao finge mesh pronta.
+local Players=game:GetService("Players")
+local RS=game:GetService("ReplicatedStorage")
+local DSS=game:GetService("DataStoreService")
+local Marketplace=game:GetService("MarketplaceService")
+
+local CATALOGO={
+ Lobo={preco=0,velocidade=16,pv=100},
+ Coelho={preco=150,velocidade=20,pv=60},
+ Capivara={preco=350,velocidade=15,pv=140},
+ Veado={preco=600,velocidade=22,pv=110},
+ Raposa={preco=900,velocidade=23,pv=90,gamepass=0},
+ Arara={preco=1100,velocidade=18,pv=70},
+ Onca={preco=1600,velocidade=24,pv=160,gamepass=0},
+}
+local remote=RS:FindFirstChild("SelvaVivaV7") or Instance.new("RemoteEvent")
+remote.Name="SelvaVivaV7" remote.Parent=RS
+local store=nil
+pcall(function() store=DSS:GetDataStore("SelvaVivaV7") end)
+
+local function salvar(pl)
+ if not store then return end
+ local ls=pl:FindFirstChild("leaderstats")
+ local dados={folhas=ls and ls.Folhas.Value or 0,desbloqueados=pl:GetAttribute("Desbloqueados"),animal=pl:GetAttribute("AnimalAtual")}
+ pcall(function() store:SetAsync("u"..pl.UserId,dados) end)
+end
+
+Players.PlayerAdded:Connect(function(pl)
+ local ls=Instance.new("Folder") ls.Name="leaderstats" ls.Parent=pl
+ local folhas=Instance.new("IntValue") folhas.Name="Folhas" folhas.Value=50 folhas.Parent=ls
+ pl:SetAttribute("Desbloqueados","Lobo")
+ pl:SetAttribute("AnimalAtual","Lobo")
+ if store then
+  local ok,dados=pcall(function() return store:GetAsync("u"..pl.UserId) end)
+  if ok and type(dados)=="table" then
+   folhas.Value=dados.folhas or folhas.Value
+   pl:SetAttribute("Desbloqueados",dados.desbloqueados or "Lobo")
+   pl:SetAttribute("AnimalAtual",dados.animal or "Lobo")
+  end
+ end
+ task.spawn(function()
+  while pl.Parent do task.wait(60) folhas.Value+=5 end
+ end)
+end)
+Players.PlayerRemoving:Connect(salvar)
+game:BindToClose(function() for _,pl in ipairs(Players:GetPlayers()) do salvar(pl) end end)
+
+remote.OnServerEvent:Connect(function(pl,acao,animal)
+ local info=CATALOGO[animal]
+ if not info then return end
+ local desbloqueados=pl:GetAttribute("Desbloqueados") or "Lobo"
+ local tem=string.find(","..desbloqueados..",",","..animal..",",1,true)~=nil
+ if acao=="Comprar" and not tem then
+  local ls=pl:FindFirstChild("leaderstats") local folhas=ls and ls:FindFirstChild("Folhas")
+  local viaPass=false
+  if info.gamepass and info.gamepass&gt;0 then
+   local ok,owns=pcall(function() return Marketplace:UserOwnsGamePassAsync(pl.UserId,info.gamepass) end)
+   viaPass=ok and owns
+  end
+  if viaPass or (folhas and folhas.Value&gt;=info.preco) then
+   if not viaPass then folhas.Value-=info.preco end
+   pl:SetAttribute("Desbloqueados",desbloqueados..","..animal)
+   tem=true
+   remote:FireClient(pl,"Comprado",animal)
+   salvar(pl)
+  else
+   remote:FireClient(pl,"SemFolhas",animal)
+  end
+ end
+ if (acao=="Equipar" or acao=="Comprar") and tem then
+  pl:SetAttribute("AnimalAtual",animal)
+  local char=pl.Character local hum=char and char:FindFirstChildOfClass("Humanoid")
+  if hum then hum.WalkSpeed=info.velocidade hum.MaxHealth=info.pv hum.Health=math.min(hum.Health,info.pv) end
+  remote:FireClient(pl,"Equipado",animal)
+ end
+end)
+print("SELVA VIVA V7 lobby/economia pronta")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV8</string><ProtectedString name="Source">-- SELVA VIVA V8: missoes, voo da arara, visual, expansao do mapa e aparencia por animal.
+-- Base: V6 do Nexo (mapa/fauna) + V7 (lobby/economia). Modelos mesh bonitos seguem em producao;
+-- a aparencia abaixo e temporaria (cor/escala/acessorios simples) e nao finge ser mesh final.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
+local Marketplace = game:GetService("MarketplaceService")
+
+-- GamePasses configuraveis: preencher IDs reais quando Max criar. 0 = desativado.
+local GAMEPASSES = {
+	Explorador = 0, -- preco sugerido 49 Robux
+	Guardiao = 0, -- preco sugerido 99 Robux
+	Raposa = 0,
+	Onca = 0,
+}
+
+local remote = RS:FindFirstChild("SelvaVivaV8") or Instance.new("RemoteEvent")
+remote.Name = "SelvaVivaV8"
+remote.Parent = RS
+
+-- Visual: luz quente, neblina leve e pos-processamento suave
+pcall(function()
+	Lighting.ClockTime = 10.5
+	Lighting.Brightness = 2.2
+	Lighting.Ambient = Color3.fromRGB(90, 110, 90)
+	Lighting.OutdoorAmbient = Color3.fromRGB(140, 160, 140)
+	Lighting.FogColor = Color3.fromRGB(170, 210, 190)
+	Lighting.FogStart = 400
+	Lighting.FogEnd = 1600
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+	atmo.Density = 0.25
+	atmo.Color = Color3.fromRGB(200, 230, 210)
+	atmo.Parent = Lighting
+	local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
+	cc.Saturation = 0.15
+	cc.Contrast = 0.05
+	cc.Parent = Lighting
+	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
+	bloom.Intensity = 0.35
+	bloom.Size = 24
+	bloom.Threshold = 0.85
+	bloom.Parent = Lighting
+end)
+
+-- Expansao visual do mapa: anel de montanhas e arvores gigantes alem do limite V6 (1280),
+-- empurrando a sensacao de mundo para ~1920. Decorativo e ancorado, sem tocar no terreno V6.
+task.spawn(function()
+	local mapa = workspace:WaitForChild("SelvaViva_Mapa", 60)
+	if not mapa then return end
+	if mapa:FindFirstChild("ExpansaoV8") then return end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "ExpansaoV8"
+	pasta.Parent = mapa
+	local rng = Random.new(808)
+	for i = 1, 90 do
+		local ang = (i / 90) * math.pi * 2
+		local raio = rng:NextNumber(820, 960)
+		local x, z = math.cos(ang) * raio, math.sin(ang) * raio
+		local altura = rng:NextNumber(120, 260)
+		local montanha = Instance.new("Part")
+		montanha.Name = "MontanhaV8"
+		montanha.Anchored = true
+		montanha.CanCollide = true
+		montanha.Material = Enum.Material.Rock
+		montanha.Color = Color3.fromRGB(105, 115, 110)
+		montanha.Size = Vector3.new(rng:NextNumber(160, 260), altura, rng:NextNumber(160, 260))
+		montanha.CFrame = CFrame.new(x, altura / 2 - 10, z) * CFrame.Angles(0, rng:NextNumber(0, 3), 0)
+		montanha.Parent = pasta
+		local neve = Instance.new("Part")
+		neve.Anchored = true
+		neve.CanCollide = false
+		neve.Material = Enum.Material.Snow
+		neve.Color = Color3.fromRGB(240, 248, 255)
+		neve.Size = Vector3.new(montanha.Size.X * 0.45, 18, montanha.Size.Z * 0.45)
+		neve.CFrame = CFrame.new(x, altura - 12, z)
+		neve.Parent = pasta
+	end
+	for _ = 1, 140 do
+		local ang = rng:NextNumber(0, math.pi * 2)
+		local raio = rng:NextNumber(700, 820)
+		local x, z = math.cos(ang) * raio, math.sin(ang) * raio
+		local tronco = Instance.new("Part")
+		tronco.Anchored = true
+		tronco.Material = Enum.Material.Wood
+		tronco.Color = Color3.fromRGB(96, 64, 40)
+		tronco.Size = Vector3.new(6, rng:NextNumber(50, 90), 6)
+		tronco.CFrame = CFrame.new(x, tronco.Size.Y / 2, z)
+		tronco.Parent = pasta
+		local copa = Instance.new("Part")
+		copa.Shape = Enum.PartType.Ball
+		copa.Anchored = true
+		copa.CanCollide = false
+		copa.Material = Enum.Material.Grass
+		copa.Color = Color3.fromRGB(rng:NextInteger(35, 70), rng:NextInteger(120, 170), rng:NextInteger(45, 80))
+		local d = rng:NextNumber(38, 64)
+		copa.Size = Vector3.new(d, d * 0.75, d)
+		copa.CFrame = CFrame.new(x, tronco.Size.Y + d * 0.3, z)
+		copa.Parent = pasta
+	end
+	print("SELVA VIVA V8 expansao do mapa pronta")
+end)
+
+-- Aparencia temporaria por animal: cor do corpo, escala e orelhas/cauda simples.
+local APARENCIA = {
+	Lobo = { cor = Color3.fromRGB(120, 120, 130), escala = 1 },
+	Coelho = { cor = Color3.fromRGB(230, 225, 220), escala = 0.7 },
+	Capivara = { cor = Color3.fromRGB(150, 105, 70), escala = 0.95 },
+	Veado = { cor = Color3.fromRGB(175, 130, 90), escala = 1.1 },
+	Raposa = { cor = Color3.fromRGB(215, 110, 45), escala = 0.9 },
+	Arara = { cor = Color3.fromRGB(40, 110, 220), escala = 0.75 },
+	Onca = { cor = Color3.fromRGB(225, 175, 70), escala = 1.15 },
+}
+
+local function aplicarAparencia(pl)
+	-- V10: quem veste o animal e esconde o humano e o V10.server; aqui nao mexe no avatar.
+end
+
+-- Missoes: visitar biomas (por posicao) e sobreviver. Recompensa em Folhas, validada no servidor.
+local BIOMAS = {
+	{ nome = "Selva", x = 0, z = 0, raio = 260, folhas = 40 },
+	{ nome = "Rio", x = 0, z = -420, raio = 220, folhas = 60 },
+	{ nome = "Cerrado", x = 460, z = 200, raio = 240, folhas = 80 },
+	{ nome = "Pantanal", x = -460, z = 260, raio = 240, folhas = 80 },
+	{ nome = "Montanhas", x = 0, z = 560, raio = 260, folhas = 120 },
+}
+
+local function folhasDe(pl)
+	local ls = pl:FindFirstChild("leaderstats")
+	return ls and ls:FindFirstChild("Folhas")
+end
+
+Players.PlayerAdded:Connect(function(pl)
+	pl:SetAttribute("BiomasVisitados", "")
+	pl:SetAttribute("Voando", false)
+	pl.CharacterAdded:Connect(function()
+		task.wait(1)
+		aplicarAparencia(pl)
+	end)
+	task.spawn(function()
+		while pl.Parent do
+			task.wait(2)
+			local char = pl.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if root then
+				local visitados = pl:GetAttribute("BiomasVisitados") or ""
+				for _, bioma in ipairs(BIOMAS) do
+					local dx, dz = root.Position.X - bioma.x, root.Position.Z - bioma.z
+					if dx * dx + dz * dz &lt;= bioma.raio * bioma.raio
+						and not string.find("," .. visitados .. ",", "," .. bioma.nome .. ",", 1, true) then
+						pl:SetAttribute("BiomasVisitados", visitados == "" and bioma.nome or visitados .. "," .. bioma.nome)
+						local folhas = folhasDe(pl)
+						if folhas then folhas.Value += bioma.folhas end
+						remote:FireClient(pl, "Missao", "Bioma " .. bioma.nome .. " descoberto! +" .. bioma.folhas .. " Folhas")
+					end
+				end
+			end
+		end
+	end)
+end)
+
+-- Voo da arara: alterna com validacao (so Arara equipada), forca limitada no servidor.
+local voos = {}
+remote.OnServerEvent:Connect(function(pl, acao)
+	if acao == "AlternarVoo" then
+		if (pl:GetAttribute("AnimalAtual") or "") ~= "Arara" then
+			remote:FireClient(pl, "Missao", "So a Arara pode voar. Desbloqueie no lobby.")
+			return
+		end
+		local char = pl.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not root or not hum then return end
+		if voos[pl] then
+			voos[pl]:Destroy()
+			voos[pl] = nil
+			pl:SetAttribute("Voando", false)
+			hum.PlatformStand = false
+			remote:FireClient(pl, "Voo", false)
+		else
+			local att = Instance.new("Attachment")
+			att.Parent = root
+			local lv = Instance.new("LinearVelocity")
+			lv.Attachment0 = att
+			lv.MaxForce = 60000
+			lv.VectorVelocity = Vector3.new(0, 14, 0)
+			lv.RelativeTo = Enum.ActuatorRelativeTo.World
+			lv.Parent = root
+			voos[pl] = lv
+			pl:SetAttribute("Voando", true)
+			remote:FireClient(pl, "Voo", true)
+			task.spawn(function()
+				while voos[pl] == lv and pl.Parent and root.Parent do
+					local direcao = hum.MoveDirection
+					lv.VectorVelocity = Vector3.new(direcao.X * 34, 12, direcao.Z * 34)
+					task.wait(0.15)
+				end
+				if voos[pl] == lv then
+					lv:Destroy()
+					voos[pl] = nil
+					pl:SetAttribute("Voando", false)
+				end
+			end)
+		end
+	elseif acao == "AplicarAparencia" then
+		aplicarAparencia(pl)
+	elseif acao == "ChecarGamePass" then
+		for nome, id in pairs(GAMEPASSES) do
+			if id &gt; 0 then
+				local ok, owns = pcall(function()
+					return Marketplace:UserOwnsGamePassAsync(pl.UserId, id)
+				end)
+				if ok and owns then
+					pl:SetAttribute("GamePass_" .. nome, true)
+				end
+			end
+		end
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(pl)
+	if voos[pl] then voos[pl]:Destroy() end
+	voos[pl] = nil
+end)
+
+print("SELVA VIVA V8 missoes/voo/visual pronta")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV9</string><ProtectedString name="Source">-- SELVA VIVA V9: eventos, caverna, loja de itens Folhas, cooperacao
+local Players=game:GetService("Players") local RS=game:GetService("ReplicatedStorage")
+local remote=RS:FindFirstChild("SelvaVivaV9") or Instance.new("RemoteEvent") remote.Name="SelvaVivaV9" remote.Parent=RS
+local ITENS={Fruta={preco=30,cura=25},Mel={preco=60,cura=60},PenaVeloz={preco=120,vel=4}}
+remote.OnServerEvent:Connect(function(pl,acao,item)
+ local info=ITENS[item] if acao~="ComprarItem" or not info then return end
+ local ls=pl:FindFirstChild("leaderstats") local f=ls and ls:FindFirstChild("Folhas")
+ if not f or f.Value&lt;info.preco then remote:FireClient(pl,"SemFolhas",item) return end
+ f.Value-=info.preco local hum=pl.Character and pl.Character:FindFirstChildOfClass("Humanoid")
+ if hum then if info.cura then hum.Health=math.min(hum.MaxHealth,hum.Health+info.cura) end if info.vel then hum.WalkSpeed+=info.vel end end
+ remote:FireClient(pl,"ItemComprado",item)
+end)
+task.spawn(function() -- caverna decorativa + cristais
+ local mapa=workspace:WaitForChild("SelvaViva_Mapa",60) if not mapa or mapa:FindFirstChild("CavernaV9") then return end
+ local pasta=Instance.new("Folder") pasta.Name="CavernaV9" pasta.Parent=mapa
+ for i=1,26 do local a=i/26*math.pi local p=Instance.new("Part") p.Anchored=true p.Material=Enum.Material.Slate
+  p.Color=Color3.fromRGB(70,72,80) p.Size=Vector3.new(14,26,14)
+  p.CFrame=CFrame.new(-420+math.cos(a)*34,18+math.sin(a)*22,420)*CFrame.Angles(0,0,a) p.Parent=pasta end
+ for i=1,14 do local c=Instance.new("Part") c.Anchored=true c.Material=Enum.Material.Neon c.Color=Color3.fromRGB(90,220,255)
+  c.Size=Vector3.new(1.4,4+i%4,1.4) c.CFrame=CFrame.new(-445+i*4,8,408+(i%3)*8)*CFrame.Angles(0.3,0,0.2) c.Parent=pasta end
+ local luz=Instance.new("PointLight") luz.Color=Color3.fromRGB(120,220,255) luz.Range=60 luz.Parent=pasta:FindFirstChildOfClass("Part")
+end)
+task.spawn(function() -- evento chuva de folhas a cada 10 min: todos ganham
+ while true do task.wait(600) for _,pl in ipairs(Players:GetPlayers()) do local ls=pl:FindFirstChild("leaderstats")
+  if ls and ls:FindFirstChild("Folhas") then ls.Folhas.Value+=40 remote:FireClient(pl,"Evento","Chuva de Folhas +40") end end end
+end)
+Players.PlayerAdded:Connect(function(pl) task.delay(5,function() remote:FireClient(pl,"Evento","Caverna de cristais a sudoeste") end) end)
+print("SELVA VIVA V9 pronta")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV10</string><ProtectedString name="Source">-- SELVA VIVA V10: jogador vira animal quadrupede de verdade, avatar humano escondido,
+-- lobby fisico separado bonito (spawn, portal JOGAR, vitrine de animais, loja).
+-- Base V6 do Nexo + V7/V8/V9. Modelo procedural caprichado (sem mesh externa ainda).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local V, C, RGB = Vector3.new, CFrame.new, Color3.fromRGB
+
+local remote = RS:FindFirstChild("SelvaVivaV10") or Instance.new("RemoteEvent")
+remote.Name = "SelvaVivaV10" remote.Parent = RS
+
+local LOBBY = V(0, 42, 920)
+local ESPECIES = {
+	Lobo     = {cor=RGB(105,112,122), claro=RGB(205,210,205), escuro=RGB(52,58,68),  s=1.0,  orelha="tri",  cauda=1.0},
+	Coelho   = {cor=RGB(225,214,200), claro=RGB(250,245,238), escuro=RGB(150,130,115),s=0.72, orelha="longa",cauda=0.35},
+	Capivara = {cor=RGB(150,105,70),  claro=RGB(190,150,105), escuro=RGB(105,72,45),  s=0.95, orelha="red",  cauda=0.15, focinhoLargo=true},
+	Veado    = {cor=RGB(175,130,90),  claro=RGB(235,220,195), escuro=RGB(120,85,55),  s=1.12, orelha="tri",  cauda=0.4, chifre=true, pernaLonga=true},
+	Raposa   = {cor=RGB(215,110,45),  claro=RGB(250,240,225), escuro=RGB(90,55,35),   s=0.9,  orelha="tri",  cauda=1.25, pontaBranca=true},
+	Arara    = {cor=RGB(35,105,215),  claro=RGB(250,200,60),  escuro=RGB(20,60,140),  s=0.8,  orelha="nenhuma",cauda=1.3, bico=true, asa=true},
+	Onca     = {cor=RGB(225,175,70),  claro=RGB(245,225,180), escuro=RGB(80,55,30),   s=1.08, orelha="red",  cauda=1.05, manchas=true},
+}
+local PRECOS = {Lobo=0,Coelho=150,Capivara=350,Veado=600,Raposa=900,Arara=1100,Onca=1600}
+
+local function parte(pai,nome,tam,cor,cf,forma)
+	local a = Instance.new("Part")
+	a.Name=nome a.Size=tam a.Color=cor a.CFrame=cf
+	a.Shape = forma or Enum.PartType.Ball
+	a.Material = Enum.Material.SmoothPlastic
+	a.Anchored=false a.CanCollide=false a.CanTouch=false a.CanQuery=false a.Massless=true
+	a.Parent=pai
+	return a
+end
+
+-- Constroi animal quadrupede. Se root~=nil, juntas Motor6D no root (jogador).
+-- Se root==nil, pecas ancoradas em torno de origem (vitrine).
+local function construirAnimal(especie, pai, root, origem)
+	local e = ESPECIES[especie] or ESPECIES.Lobo
+	local s = e.s*1.28
+	local modelo = Instance.new("Model") modelo.Name = root and "AnimalV10" or ("Vitrine_"..especie)
+	modelo.Parent = pai
+	local baseCF = root and root.CFrame or origem
+	local altura = root and 2.6 or 0 -- HRP fica ~2.6 acima do chao; animal montado abaixo dele
+	local perna = e.pernaLonga and 1.55 or 1.25
+	local corpoY = perna + 0.55
+	local function cf(x,y,z,rx,ry,rz)
+		return C(x*s,(y-altura)*s,z*s) * CFrame.Angles(math.rad(rx or 0),math.rad(ry or 0),math.rad(rz or 0))
+	end
+	local function node(nome,tam,cor,localCF,junta)
+		local a = parte(modelo,nome,tam*s,cor,baseCF*localCF)
+		if root then
+			local m = Instance.new("Motor6D") m.Name = junta or nome
+			m.Part0=root m.Part1=a m.C0=localCF m.Parent=a
+		else
+			a.Anchored=true
+		end
+		return a
+	end
+	-- corpo: torax, ancas, ombros, barriga clara, dorso escuro
+	node("Corpo",V(1.5,1.25,2.6),e.cor,cf(0,corpoY,0),"BodyJoint")
+	node("Ancas",V(1.42,1.2,1.45),e.cor,cf(0,corpoY-0.03,0.95),"BodyJoint")
+	node("Ombros",V(1.6,1.45,1.3),e.cor,cf(0,corpoY+0.12,-0.85),"BodyJoint")
+	node("Barriga",V(1.25,1.0,2.2),e.claro,cf(0,corpoY-0.32,-0.1),"BodyJoint")
+	node("Dorso",V(1.15,0.55,2.7),e.escuro,cf(0,corpoY+0.48,0.1),"BodyJoint")
+	if e.manchas then
+		local rng=Random.new(7)
+		for i=1,16 do
+			local lado=i%2==0 and 1 or -1
+			node("Mancha",V(0.12,0.3,0.34),e.escuro,cf(lado*0.72,corpoY+rng:NextNumber(-0.35,0.4),rng:NextNumber(-1.1,1.3),0,0,rng:NextNumber(-30,30)),"BodyJoint")
+		end
+	end
+	-- pescoco e cabeca
+	local cabY = corpoY + (e.pernaLonga and 1.15 or 0.72)
+	node("Pescoco",V(1.05,1.25,1.15),e.cor,cf(0,corpoY+0.42,-1.25,18),"HeadJoint")
+	node("Cabeca",V(1.3,1.1,1.35),e.cor,cf(0,cabY,-1.78),"HeadJoint")
+	node("BochechaE",V(0.45,0.6,0.8),e.claro,cf(-0.5,cabY-0.15,-1.9,0,0,-13),"HeadJoint")
+	node("BochechaD",V(0.45,0.6,0.8),e.claro,cf(0.5,cabY-0.15,-1.9,0,0,13),"HeadJoint")
+	if e.bico then
+		node("Bico",V(0.55,0.5,0.85),RGB(245,240,230),cf(0,cabY-0.08,-2.55,18),"HeadJoint")
+		node("BicoBaixo",V(0.42,0.3,0.55),RGB(60,60,66),cf(0,cabY-0.38,-2.4),"JawJoint")
+	else
+		local fw = e.focinhoLargo and 1.0 or 0.8
+		node("Focinho",V(fw,0.55,1.0),e.claro,cf(0,cabY-0.18,-2.42),"HeadJoint")
+		node("Mandibula",V(fw*0.85,0.24,0.85),e.escuro,cf(0,cabY-0.42,-2.38),"JawJoint")
+		node("Nariz",V(0.55,0.34,0.34),RGB(25,25,30),cf(0,cabY-0.1,-2.9),"HeadJoint")
+	end
+	for _,lado in ipairs({-1,1}) do
+		node("Olho",V(0.27,0.27,0.22),RGB(240,181,56),cf(lado*0.47,cabY+0.14,-2.22),"HeadJoint")
+		node("Pupila",V(0.13,0.17,0.12),RGB(15,15,18),cf(lado*0.47,cabY+0.14,-2.33),"HeadJoint")
+		node("Brilho",V(0.06,0.06,0.06),RGB(255,255,255),cf(lado*0.51,cabY+0.2,-2.36),"HeadJoint")
+		if e.orelha=="tri" then
+			local orelha=node("Orelha",V(0.46,0.8,0.36),e.cor,cf(lado*0.47,cabY+0.72,-1.62,0,0,-lado*15),"EarJoint")
+			orelha.Shape=Enum.PartType.Ball
+			node("OrelhaDentro",V(0.24,0.48,0.16),e.escuro,cf(lado*0.47,cabY+0.7,-1.82),"EarJoint")
+		elseif e.orelha=="longa" then
+			node("Orelha",V(0.3,1.35,0.28),e.cor,cf(lado*0.3,cabY+0.95,-1.7,-10,0,-lado*12),"EarJoint")
+			node("OrelhaDentro",V(0.16,1.0,0.13),RGB(235,170,165),cf(lado*0.3,cabY+0.93,-1.86,-10,0,-lado*12),"EarJoint")
+		elseif e.orelha=="red" then
+			node("Orelha",V(0.5,0.48,0.36),e.escuro,cf(lado*0.5,cabY+0.6,-1.66),"EarJoint")
+			node("OrelhaDentro",V(0.28,0.28,0.15),e.claro,cf(lado*0.5,cabY+0.6,-1.83),"EarJoint")
+		end
+		if e.chifre then
+			node("Chifre",V(0.15,1.15,0.16),RGB(180,160,120),cf(lado*0.3,cabY+0.95,-1.6,-15,0,-lado*20),"HeadJoint")
+			node("ChifreRamo",V(0.12,0.6,0.13),RGB(180,160,120),cf(lado*0.52,cabY+1.1,-1.5,-38,0,-lado*38),"HeadJoint")
+		end
+		if e.asa then
+			node("Asa",V(0.22,1.15,1.9),e.escuro,cf(lado*0.82,corpoY+0.25,0.15,8,0,lado*18),lado&lt;0 and "WingL" or "WingR")
+			node("AsaPonta",V(0.18,0.8,1.2),RGB(220,60,50),cf(lado*0.95,corpoY-0.25,0.75,14,0,lado*24),lado&lt;0 and "WingL" or "WingR")
+		end
+	end
+	-- cauda em segmentos
+	local tc = e.cauda
+	if tc &gt; 0.2 then
+		node("Cauda1",V(0.5,0.52,1.1*tc),e.cor,cf(0,corpoY+0.18,1.75,-16),"TailJoint")
+		node("Cauda2",V(0.42,0.44,0.95*tc),e.cor,cf(0,corpoY+0.05,2.5*tc,18),"TailJoint")
+		node("CaudaPonta",V(0.34,0.34,0.6*tc),e.pontaBranca and e.claro or e.escuro,cf(0,corpoY-0.18,3.05*tc,24),"TailJoint")
+	else
+		node("Cauda1",V(0.55,0.5,0.5),e.claro,cf(0,corpoY+0.1,1.65),"TailJoint")
+	end
+	-- 4 patas: coxa, canela, pe (juntas separadas p/ animacao)
+	local posicoes = {{-0.54,-0.95,"LegFL"},{0.54,-0.95,"LegFR"},{-0.54,0.95,"LegBL"},{0.54,0.95,"LegBR"}}
+	for _,p in ipairs(posicoes) do
+		local x,z,junta = p[1],p[2],p[3]
+		node("Coxa",V(0.46,perna*0.72,0.56),e.cor,cf(x,perna*0.72,z,z&gt;0 and -10 or 7),junta)
+		node("Canela",V(0.32,perna*0.68,0.38),e.escuro,cf(x,perna*0.34,z+0.07,z&gt;0 and 10 or -5),junta)
+		node("Pe",V(0.46,0.24,0.66),e.claro,cf(x,0.13,z-0.12),junta)
+	end
+	return modelo
+end
+
+local function esconderHumano(char)
+	for _,a in ipairs(char:GetDescendants()) do
+		if a:IsA("Accessory") then a:Destroy()
+		elseif (a:IsA("BasePart") or a:IsA("Decal") or a:IsA("Texture"))
+			and not a:FindFirstAncestor("AnimalV10") then
+			a.Transparency = 1
+			if a:IsA("BasePart") then a.CastShadow = false end
+		end
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if hum then hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None end
+end
+
+local function vestirAnimal(pl)
+	local char = pl.Character if not char then return end
+	local root = char:FindFirstChild("HumanoidRootPart") if not root then return end
+	local especie = pl:GetAttribute("AnimalAtual") or "Lobo"
+	if not ESPECIES[especie] then especie = "Lobo" end
+	local atual = char:FindFirstChild("AnimalV10")
+	if atual and atual:GetAttribute("Especie") == especie then esconderHumano(char) return end
+	if atual then atual:Destroy() end
+	local velho = char:FindFirstChild("LoboVisual") if velho then velho:Destroy() end
+	local modelo = construirAnimal(especie, char, root, nil)
+	modelo:SetAttribute("Especie", especie)
+	esconderHumano(char)
+end
+
+-- ===== LOBBY FISICO =====
+local function bloco(pai,nome,tam,cor,cf,material,forma,colide)
+	local a = Instance.new("Part")
+	a.Name=nome a.Size=tam a.Color=cor a.CFrame=cf
+	a.Shape = forma or Enum.PartType.Block
+	a.Material = material or Enum.Material.SmoothPlastic
+	a.Anchored=true a.CanCollide = colide ~= false
+	a.TopSurface=Enum.SurfaceType.Smooth a.BottomSurface=Enum.SurfaceType.Smooth
+	a.Parent=pai
+	return a
+end
+local function placa(pai,texto,pos,tam,corFundo)
+	local p = bloco(pai,"Placa",tam or V(10,3,0.4),corFundo or RGB(24,60,38),C(pos),Enum.Material.Wood)
+	local gui = Instance.new("SurfaceGui") gui.Face=Enum.NormalId.Front gui.Parent=p
+	local t = Instance.new("TextLabel") t.Size=UDim2.fromScale(1,1) t.BackgroundTransparency=1
+	t.Text=texto t.TextColor3=RGB(255,240,200) t.Font=Enum.Font.GothamBlack t.TextScaled=true t.Parent=gui
+	local gui2 = gui:Clone() gui2.Face=Enum.NormalId.Back gui2.Parent=p
+	return p
+end
+
+local lobby = workspace:FindFirstChild("LobbyV10")
+if lobby then lobby:Destroy() end
+lobby = Instance.new("Folder") lobby.Name="LobbyV10" lobby.Parent=workspace
+local LY = LOBBY.Y
+-- ilha: disco de grama, terra embaixo, caminho de pedra, praca central
+bloco(lobby,"Ilha",V(4,120,120),RGB(86,160,74),C(LOBBY.X,LY-2,LOBBY.Z),Enum.Material.Grass,Enum.PartType.Cylinder)
+	.CFrame = C(LOBBY.X,LY-2,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
+bloco(lobby,"Terra",V(16,96,96),RGB(120,86,55),C(LOBBY.X,LY-12,LOBBY.Z),Enum.Material.Ground,Enum.PartType.Cylinder)
+	.CFrame = C(LOBBY.X,LY-12,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
+bloco(lobby,"Praca",V(0.4,34,34),RGB(196,178,140),C(LOBBY.X,LY+0.2,LOBBY.Z),Enum.Material.Sand,Enum.PartType.Cylinder)
+	.CFrame = C(LOBBY.X,LY+0.2,LOBBY.Z)*CFrame.Angles(0,0,math.rad(90))
+bloco(lobby,"CaminhoPortal",V(9,0.35,52),RGB(170,160,145),C(LOBBY.X,LY+0.18,LOBBY.Z-38),Enum.Material.Cobblestone)
+bloco(lobby,"CaminhoLoja",V(44,0.35,8),RGB(170,160,145),C(LOBBY.X+34,LY+0.18,LOBBY.Z+18),Enum.Material.Cobblestone)
+-- cerca em volta (segura o jogador na ilha)
+for i=1,40 do
+	local ang=(i/40)*math.pi*2
+	local x,z=LOBBY.X+math.cos(ang)*57, LOBBY.Z+math.sin(ang)*57
+	bloco(lobby,"Cerca",V(0.5,3.2,0.5),RGB(110,76,45),C(x,LY+1.6,z),Enum.Material.Wood)
+	if i%2==0 then
+		local ang2=((i+1)/40)*math.pi*2
+		local mx,mz=LOBBY.X+math.cos(ang2)*57, LOBBY.Z+math.sin(ang2)*57
+		local meio=V((x+mx)/2,LY+2.6,(z+mz)/2)
+		local dist=(V(x,0,z)-V(mx,0,mz)).Magnitude
+		bloco(lobby,"CercaTopo",V(dist,0.35,0.35),RGB(130,92,55),C(meio)*CFrame.Angles(0,-math.atan2(mz-z,mx-x),0),Enum.Material.Wood)
+	end
+end
+-- arvores e lampioes
+local rng=Random.new(1010)
+for i=1,14 do
+	local ang=rng:NextNumber(0,math.pi*2) local raio=rng:NextNumber(38,52)
+	local x,z=LOBBY.X+math.cos(ang)*raio, LOBBY.Z+math.sin(ang)*raio
+	if math.abs(x-LOBBY.X)&gt;8 or z&gt;LOBBY.Z-10 then
+		bloco(lobby,"Tronco",V(11,2.2,2.2),RGB(96,64,40),C(x,LY+5.5,z),Enum.Material.Wood,Enum.PartType.Cylinder)
+			.CFrame=C(x,LY+5.5,z)*CFrame.Angles(0,0,math.rad(90))
+		for j=1,3 do
+			bloco(lobby,"Copa",V(11-j*2,8-j,11-j*2),RGB(45+rng:NextInteger(0,25),130+rng:NextInteger(0,40),55),
+				C(x+rng:NextNumber(-2,2),LY+13+j*2.4,z+rng:NextNumber(-2,2)),Enum.Material.Grass,Enum.PartType.Ball,false)
+		end
+	end
+end
+for _,pos in ipairs({{-14,-14},{14,-14},{-14,14},{14,14},{-6,-34},{6,-34}}) do
+	local x,z=LOBBY.X+pos[1],LOBBY.Z+pos[2]
+	bloco(lobby,"LampiaoPoste",V(0.5,7,0.5),RGB(70,55,40),C(x,LY+3.5,z),Enum.Material.Wood)
+	local luz=bloco(lobby,"Lampiao",V(1.4,1.4,1.4),RGB(255,220,140),C(x,LY+7.4,z),Enum.Material.Neon,Enum.PartType.Ball,false)
+	local pl2=Instance.new("PointLight") pl2.Color=RGB(255,220,160) pl2.Range=26 pl2.Brightness=1.4 pl2.Parent=luz
+end
+-- placa principal + fonte central
+placa(lobby,"SELVA VIVA",V(LOBBY.X,LY+13,LOBBY.Z+24),V(26,5,0.6))
+bloco(lobby,"ArcoE",V(1.2,13,1.2),RGB(110,76,45),C(LOBBY.X-12,LY+6.5,LOBBY.Z+24),Enum.Material.Wood)
+bloco(lobby,"ArcoD",V(1.2,13,1.2),RGB(110,76,45),C(LOBBY.X+12,LY+6.5,LOBBY.Z+24),Enum.Material.Wood)
+bloco(lobby,"FonteBase",V(1.6,11,11),RGB(150,150,155),C(LOBBY.X,LY+0.8,LOBBY.Z+6),Enum.Material.Concrete,Enum.PartType.Cylinder)
+	.CFrame=C(LOBBY.X,LY+0.8,LOBBY.Z+6)*CFrame.Angles(0,0,math.rad(90))
+bloco(lobby,"FonteAgua",V(0.5,9.4,9.4),RGB(70,180,230),C(LOBBY.X,LY+1.7,LOBBY.Z+6),Enum.Material.Glass,Enum.PartType.Cylinder,false)
+	.CFrame=C(LOBBY.X,LY+1.7,LOBBY.Z+6)*CFrame.Angles(0,0,math.rad(90))
+bloco(lobby,"FontePilar",V(1.4,5,1.4),RGB(150,150,155),C(LOBBY.X,LY+3.4,LOBBY.Z+6),Enum.Material.Concrete)
+bloco(lobby,"FonteTopo",V(3.4,0.8,3.4),RGB(70,180,230),C(LOBBY.X,LY+6.2,LOBBY.Z+6),Enum.Material.Glass,Enum.PartType.Ball,false)
+-- portal JOGAR (norte)
+local portalPos = V(LOBBY.X, LY, LOBBY.Z-50)
+bloco(lobby,"PortalPilarE",V(2,16,2),RGB(90,90,100),C(portalPos.X-6,LY+8,portalPos.Z),Enum.Material.Slate)
+bloco(lobby,"PortalPilarD",V(2,16,2),RGB(90,90,100),C(portalPos.X+6,LY+8,portalPos.Z),Enum.Material.Slate)
+bloco(lobby,"PortalTopo",V(15,2.4,2.4),RGB(90,90,100),C(portalPos.X,LY+16.5,portalPos.Z),Enum.Material.Slate)
+placa(lobby,"JOGAR",V(portalPos.X,LY+13.2,portalPos.Z),V(11,3.2,0.5),RGB(35,120,55))
+local portal = bloco(lobby,"PortalJogar",V(10,13,1),RGB(90,230,160),C(portalPos.X,LY+6.5,portalPos.Z),Enum.Material.Neon,Enum.PartType.Block,false)
+portal.Transparency=0.35
+local luzPortal=Instance.new("PointLight") luzPortal.Color=RGB(120,255,190) luzPortal.Range=34 luzPortal.Brightness=2 luzPortal.Parent=portal
+-- vitrine de animais (oeste, em arco)
+local ordem={"Lobo","Coelho","Capivara","Veado","Raposa","Arara","Onca"}
+for i,especie in ipairs(ordem) do
+	local ang = math.rad(150 + (i-1)*22)
+	local x,z = LOBBY.X+math.cos(ang)*40, LOBBY.Z+math.sin(ang)*40
+	bloco(lobby,"Pedestal",V(1.6,7,7),RGB(160,150,135),C(x,LY+0.8,z),Enum.Material.Concrete,Enum.PartType.Cylinder)
+		.CFrame=C(x,LY+0.8,z)*CFrame.Angles(0,0,math.rad(90))
+	local olhar = C(V(x,LY+1.6,z), V(LOBBY.X,LY+1.6,LOBBY.Z))
+	construirAnimal(especie, lobby, nil, olhar)
+	local preco = PRECOS[especie]
+	local rotulo = bloco(lobby,"Rotulo",V(6,1.8,0.3),RGB(24,60,38),
+		C(V(x,LY+5.6,z),V(LOBBY.X,LY+5.6,LOBBY.Z)),Enum.Material.Wood,Enum.PartType.Block,false)
+	local gui=Instance.new("SurfaceGui") gui.Face=Enum.NormalId.Front gui.Parent=rotulo
+	local t=Instance.new("TextLabel") t.Size=UDim2.fromScale(1,1) t.BackgroundTransparency=1
+	t.Text=especie..(preco&gt;0 and ("  "..preco.." Folhas") or "  Gratis")
+	t.TextColor3=RGB(255,240,200) t.Font=Enum.Font.GothamBold t.TextScaled=true t.Parent=gui
+end
+placa(lobby,"ANIMAIS",V(LOBBY.X-30,LY+9,LOBBY.Z+30),V(13,3.4,0.5))
+-- loja (leste): barraca com toldo e itens com prompt
+local lojaPos=V(LOBBY.X+42,LY,LOBBY.Z+18)
+bloco(lobby,"LojaBalcao",V(13,3,4),RGB(120,84,50),C(lojaPos.X,LY+1.5,lojaPos.Z),Enum.Material.WoodPlanks)
+for _,dx in ipairs({-6,6}) do for _,dz in ipairs({-3,3}) do
+	bloco(lobby,"LojaPoste",V(0.7,10,0.7),RGB(96,64,40),C(lojaPos.X+dx,LY+5,lojaPos.Z+dz),Enum.Material.Wood)
+end end
+for i=0,5 do
+	bloco(lobby,"LojaToldo",V(2.6,0.35,9),i%2==0 and RGB(220,80,60) or RGB(250,245,235),
+		C(lojaPos.X-6.5+i*2.6,LY+10.4,lojaPos.Z)*CFrame.Angles(math.rad(10),0,0),Enum.Material.Fabric,Enum.PartType.Block,false)
+end
+placa(lobby,"LOJA",V(lojaPos.X,LY+8,lojaPos.Z-3.4),V(9,2.8,0.5),RGB(160,70,40))
+local ITENS={{nome="Fruta",preco=30,cor=RGB(230,70,60),x=-4},{nome="Mel",preco=60,cor=RGB(245,180,50),x=0},{nome="PenaVeloz",preco=120,cor=RGB(120,220,255),x=4}}
+for _,item in ipairs(ITENS) do
+	local p=bloco(lobby,"Item_"..item.nome,V(1.5,1.5,1.5),item.cor,C(lojaPos.X+item.x,LY+3.9,lojaPos.Z),Enum.Material.SmoothPlastic,Enum.PartType.Ball,false)
+	local prompt=Instance.new("ProximityPrompt")
+	prompt.ActionText="Comprar "..item.preco.." Folhas" prompt.ObjectText=item.nome
+	prompt.KeyboardKeyCode=Enum.KeyCode.E prompt.MaxActivationDistance=10 prompt.HoldDuration=0.2
+	prompt.Parent=p
+	prompt.Triggered:Connect(function(pl)
+		local remoteV9=RS:FindFirstChild("SelvaVivaV9")
+		-- reusa a logica de compra da V9 via atributo: chama direto aqui
+		local ls=pl:FindFirstChild("leaderstats") local f=ls and ls:FindFirstChild("Folhas")
+		if not f or f.Value&lt;item.preco then remote:FireClient(pl,"Aviso","Folhas insuficientes") return end
+		f.Value-=item.preco
+		local hum=pl.Character and pl.Character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			if item.nome=="Fruta" then hum.Health=math.min(hum.MaxHealth,hum.Health+25)
+			elseif item.nome=="Mel" then hum.Health=math.min(hum.MaxHealth,hum.Health+60)
+			else hum.WalkSpeed+=4 end
+		end
+		remote:FireClient(pl,"Aviso",item.nome.." comprado!")
+	end)
+end
+
+-- spawn no lobby + portal + voltar
+local function irLobby(pl)
+	local char=pl.Character local root=char and char:FindFirstChild("HumanoidRootPart")
+	if root then root.CFrame=C(LOBBY.X,LY+5,LOBBY.Z+16)*CFrame.Angles(0,math.pi,0) root.AssemblyLinearVelocity=V(0,0,0) end
+	pl:SetAttribute("NoLobby",true)
+end
+local function irMapa(pl)
+	local mapa=workspace:FindFirstChild("SelvaViva_Mapa")
+	local spawn=mapa and mapa:FindFirstChild("SpawnSelva")
+	local char=pl.Character local root=char and char:FindFirstChild("HumanoidRootPart")
+	if root and spawn then
+		root.CFrame=spawn.CFrame*C(0,5,0) root.AssemblyLinearVelocity=V(0,0,0)
+		pl:SetAttribute("NoLobby",false)
+		remote:FireClient(pl,"Aviso","Boa caca!")
+	end
+end
+local ultimoPortal={}
+portal.Touched:Connect(function(hit)
+	local pl=Players:GetPlayerFromCharacter(hit.Parent)
+	if not pl then return end
+	local agora=os.clock()
+	if ultimoPortal[pl] and agora-ultimoPortal[pl]&lt;3 then return end
+	ultimoPortal[pl]=agora
+	irMapa(pl)
+end)
+remote.OnServerEvent:Connect(function(pl,acao)
+	if acao=="Jogar" then irMapa(pl)
+	elseif acao=="VoltarLobby" then irLobby(pl) end
+end)
+
+Players.PlayerAdded:Connect(function(pl)
+	pl:GetAttributeChangedSignal("AnimalAtual"):Connect(function() vestirAnimal(pl) end)
+	pl.CharacterAdded:Connect(function(char)
+		task.wait(0.4)
+		vestirAnimal(pl)
+		irLobby(pl)
+		char.DescendantAdded:Connect(function(a)
+			if not a:FindFirstAncestor("AnimalV10") then task.defer(esconderHumano,char) end
+		end)
+	end)
+end)
+for _,pl in ipairs(Players:GetPlayers()) do
+	pl:GetAttributeChangedSignal("AnimalAtual"):Connect(function() vestirAnimal(pl) end)
+	if pl.Character then vestirAnimal(pl) end
+end
+-- rede de seguranca: humano nunca reaparece, animal sempre presente
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _,pl in ipairs(Players:GetPlayers()) do
+			if pl.Character then vestirAnimal(pl) end
+		end
+	end
+end)
+print("SELVA VIVA V10 animal+lobby fisico pronta")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="Script"><Properties><string name="Name">SelvaVivaV11</string><ProtectedString name="Source">-- V11: lobby no chao, biodiversidade densa, NPCs visiveis perto do spawn.
+local Players=game:GetService("Players")
+local V,C,RGB=Vector3.new,CFrame.new,Color3.fromRGB
+local LOBBY=V(0,42,920)
+task.wait(2)
+local velho=workspace:FindFirstChild("LobbyV10")
+-- LobbyV10 agora fica no chao (V10 corrigido); remove qualquer resto no ceu
+for _,a in ipairs(workspace:GetChildren()) do
+ if a.Name=="LobbyV10" and velho and a~=velho then a:Destroy() end
+end
+local spawnLoc=workspace:FindFirstChildOfClass("SpawnLocation")
+if spawnLoc then spawnLoc.CFrame=C(LOBBY.X,LOBBY.Y+1,LOBBY.Z+16) spawnLoc.Anchored=true end
+local function irLobby(pl)
+ local char=pl.Character local root=char and char:FindFirstChild("HumanoidRootPart")
+ if root and pl:GetAttribute("NoLobby")~=false then
+  root.CFrame=C(LOBBY.X,LOBBY.Y+5,LOBBY.Z+16)*CFrame.Angles(0,math.pi,0)
+  root.AssemblyLinearVelocity=V(0,0,0) pl:SetAttribute("NoLobby",true)
+ end
+end
+Players.PlayerAdded:Connect(function(pl)
+ pl.CharacterAdded:Connect(function() task.wait(1) irLobby(pl) task.wait(2) irLobby(pl) end)
+end)
+for _,pl in ipairs(Players:GetPlayers()) do irLobby(pl) end
+
+local mapa=workspace:WaitForChild("SelvaViva_Mapa",20)
+local spawn=mapa and mapa:FindFirstChild("SpawnSelva")
+local centro=spawn and spawn.Position or V(0,20,0)
+local bio=workspace:FindFirstChild("BiodiversidadeV11")
+if bio then bio:Destroy() end
+bio=Instance.new("Folder") bio.Name="BiodiversidadeV11" bio.Parent=workspace
+local rng=Random.new(1111)
+local function parte(nome,tam,cor,pos,forma,mat)
+ local a=Instance.new("Part") a.Name=nome a.Size=tam a.Color=cor a.CFrame=C(pos)
+ a.Shape=forma or Enum.PartType.Ball a.Material=mat or Enum.Material.SmoothPlastic
+ a.Anchored=true a.CanCollide=false a.CanQuery=false a.Parent=bio return a
+end
+local function chao(x,z)
+ local params=RaycastParams.new() params.FilterType=Enum.RaycastFilterType.Include
+ params.FilterDescendantsInstances={workspace.Terrain}
+ local hit=workspace:Raycast(V(x,220,z),V(0,-440,0),params)
+ return hit and hit.Position.Y or centro.Y
+end
+local coresFlor={RGB(255,90,120),RGB(255,200,60),RGB(180,120,255),RGB(255,255,255),RGB(255,130,60)}
+for i=1,700 do
+ local ang=rng:NextNumber(0,math.pi*2) local raio=12+math.sqrt(rng:NextNumber())*260
+ local x,z=centro.X+math.cos(ang)*raio,centro.Z+math.sin(ang)*raio
+ local y=chao(x,z) local tipo=rng:NextInteger(1,10)
+ if tipo&lt;=4 then -- flor
+  parte("Caule",V(.14,1.1,.14),RGB(50,130,60),V(x,y+.55,z),Enum.PartType.Cylinder)
+  parte("Flor",V(.75,.4,.75),coresFlor[rng:NextInteger(1,#coresFlor)],V(x,y+1.2,z))
+  parte("Miolo",V(.3,.25,.3),RGB(255,230,120),V(x,y+1.42,z))
+ elseif tipo&lt;=7 then -- arbusto / capim
+  parte("Arbusto",V(rng:NextNumber(1.6,3),rng:NextNumber(1.2,2),rng:NextNumber(1.6,3)),RGB(rng:NextInteger(35,70),rng:NextInteger(120,175),rng:NextInteger(45,75)),V(x,y+.8,z),nil,Enum.Material.Grass)
+  parte("Folhas",V(1.4,1,1.4),RGB(80,190,90),V(x+.7,y+1.5,z+.3),nil,Enum.Material.Grass)
+ elseif tipo==8 then -- cogumelo
+  parte("PeCogumelo",V(.45,.9,.45),RGB(245,235,215),V(x,y+.45,z),Enum.PartType.Cylinder)
+  parte("Chapeu",V(1.5,.65,1.5),rng:NextInteger(0,1)==0 and RGB(220,60,55) or RGB(240,150,60),V(x,y+1.05,z))
+ elseif tipo==9 then -- pedra com musgo
+  parte("Pedra",V(rng:NextNumber(1.4,2.6),1.1,rng:NextNumber(1.4,2.4)),RGB(125,130,135),V(x,y+.45,z),nil,Enum.Material.Slate)
+  parte("Musgo",V(1.1,.35,1.1),RGB(70,160,80),V(x,y+1.05,z),nil,Enum.Material.Grass)
+ else -- borboleta
+  local cor=coresFlor[rng:NextInteger(1,#coresFlor)]
+  parte("Borboleta",V(.9,.08,.55),cor,V(x,y+rng:NextNumber(2,4),z),Enum.PartType.Block)
+ end
+end
+-- NPCs visiveis perto do spawn, passeando
+local especies={{n="Coelho",c=RGB(230,218,200),s=.8},{n="Capivara",c=RGB(155,108,72),s=1},{n="Veado",c=RGB(180,135,92),s=1.15},{n="Raposa",c=RGB(218,112,48),s=.95},{n="Lobo",c=RGB(108,115,125),s=1.05}}
+local npcs={}
+for i=1,26 do
+ local e=especies[(i-1)%#especies+1] local s=e.s
+ local m=Instance.new("Model") m.Name="NPC_"..e.n m.Parent=bio
+ local ang=rng:NextNumber(0,math.pi*2) local raio=rng:NextNumber(18,95)
+ local x,z=centro.X+math.cos(ang)*raio,centro.Z+math.sin(ang)*raio
+ local origem=V(x,chao(x,z),z)
+ local function np(nome,tam,cor,off)
+  local a=Instance.new("Part") a.Name=nome a.Size=tam*s a.Color=cor a.Shape=Enum.PartType.Ball
+  a.Material=Enum.Material.SmoothPlastic a.Anchored=true a.CanCollide=false a.CanQuery=false
+  a.CFrame=C(origem+off*s) a.Parent=m return {p=a,off=off*s}
+ end
+ local pecas={}
+ table.insert(pecas,np("Corpo",V(1.5,1.25,2.6),e.c,V(0,1.85,0)))
+ table.insert(pecas,np("Cabeca",V(1.15,1,1.2),e.c,V(0,2.55,-1.7)))
+ table.insert(pecas,np("Focinho",V(.7,.5,.9),RGB(245,238,225),V(0,2.35,-2.45)))
+ table.insert(pecas,np("Nariz",V(.4,.28,.3),RGB(25,25,30),V(0,2.45,-2.9)))
+ for _,lado in ipairs({-1,1}) do
+  table.insert(pecas,np("Orelha",V(.4,.75,.3),e.c,V(lado*.42,3.25,-1.55)))
+  table.insert(pecas,np("Olho",V(.2,.2,.16),RGB(20,20,22),V(lado*.42,2.7,-2.2)))
+  table.insert(pecas,np("PataF",V(.42,1.35,.5),e.c,V(lado*.52,.7,-.9)))
+  table.insert(pecas,np("PataT",V(.42,1.35,.5),e.c,V(lado*.52,.7,.9)))
+ end
+ table.insert(pecas,np("Cauda",V(.45,.45,1.2),e.c,V(0,2.1,1.75)))
+ table.insert(npcs,{pecas=pecas,pos=origem,alvo=origem,vel=rng:NextNumber(3,6),fase=rng:NextNumber(0,6)})
+end
+task.spawn(function()
+ while true do
+  local dt=task.wait(.12)
+  for _,npc in ipairs(npcs) do
+   local d=npc.alvo-npc.pos
+   if Vector3.new(d.X,0,d.Z).Magnitude&lt;3 then
+    local ang=rng:NextNumber(0,math.pi*2) local raio=rng:NextNumber(15,110)
+    local x,z=centro.X+math.cos(ang)*raio,centro.Z+math.sin(ang)*raio
+    npc.alvo=V(x,chao(x,z),z)
+   else
+    local dir=Vector3.new(d.X,0,d.Z).Unit
+    npc.pos+=dir*npc.vel*dt npc.pos=V(npc.pos.X,chao(npc.pos.X,npc.pos.Z),npc.pos.Z)
+    npc.fase+=dt*7
+    local rot=CFrame.lookAt(npc.pos,npc.pos+dir)
+    for _,item in ipairs(npc.pecas) do
+     local bob=math.abs(math.sin(npc.fase))*.12
+     item.p.CFrame=rot*C(item.off.X,item.off.Y+bob,item.off.Z)
+    end
+   end
+  end
+ end
+end)
+print("SELVA VIVA V11 lobby chao + biodiversidade + NPCs pronta")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item></Item>
+<Item class="StarterPlayer"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript"><Properties><string name="Name">SelvaVivaLobby</string><ProtectedString name="Source">-- SELVA VIVA V7 lobby
+local Players=game:GetService("Players")
+local RS=game:GetService("ReplicatedStorage")
+local pl=Players.LocalPlayer
+local remote=RS:WaitForChild("SelvaVivaV7",30)
+local gui=Instance.new("ScreenGui") gui.Name="SelvaVivaLobby" gui.ResetOnSpawn=false gui.Parent=pl:WaitForChild("PlayerGui")
+local frame=Instance.new("Frame") frame.Size=UDim2.fromScale(0.72,0.82) frame.Position=UDim2.fromScale(0.14,0.09)
+frame.BackgroundColor3=Color3.fromRGB(18,42,28) frame.BackgroundTransparency=0.08 frame.Parent=gui
+Instance.new("UICorner",frame).CornerRadius=UDim.new(0,18)
+local titulo=Instance.new("TextLabel") titulo.Size=UDim2.fromScale(1,0.12) titulo.BackgroundTransparency=1
+titulo.Text="SELVA VIVA" titulo.TextColor3=Color3.fromRGB(255,230,150) titulo.TextScaled=true titulo.Font=Enum.Font.GothamBlack titulo.Parent=frame
+local folhas=Instance.new("TextLabel") folhas.Size=UDim2.fromScale(1,0.07) folhas.Position=UDim2.fromScale(0,0.12) folhas.BackgroundTransparency=1
+folhas.TextColor3=Color3.new(1,1,1) folhas.TextScaled=true folhas.Font=Enum.Font.GothamBold folhas.Parent=frame
+local status=Instance.new("TextLabel") status.Size=UDim2.fromScale(1,0.08) status.Position=UDim2.fromScale(0,0.88) status.BackgroundTransparency=1
+status.Text="Escolha seu animal e aperte JOGAR" status.TextColor3=Color3.fromRGB(200,230,200) status.TextScaled=true status.Parent=frame
+local animais={{"Lobo",0},{"Coelho",150},{"Capivara",350},{"Veado",600},{"Raposa",900},{"Arara",1100},{"Onca",1600}}
+for i,item in ipairs(animais) do
+ local b=Instance.new("TextButton") b.Size=UDim2.fromScale(0.44,0.09)
+ b.Position=UDim2.fromScale(i%2==1 and 0.04 or 0.52,0.21+math.floor((i-1)/2)*0.11)
+ b.BackgroundColor3=Color3.fromRGB(42,92,52) b.TextColor3=Color3.new(1,1,1) b.TextScaled=true b.Font=Enum.Font.GothamBold
+ b.Text=item[1].."  Folhas "..item[2] b.Parent=frame Instance.new("UICorner",b).CornerRadius=UDim.new(0,12)
+ b.Activated:Connect(function() if remote then remote:FireServer("Comprar",item[1]) end end)
+end
+local jogar=Instance.new("TextButton") jogar.Size=UDim2.fromScale(0.5,0.1) jogar.Position=UDim2.fromScale(0.25,0.76)
+jogar.BackgroundColor3=Color3.fromRGB(240,180,40) jogar.Text="JOGAR" jogar.TextScaled=true jogar.Font=Enum.Font.GothamBlack jogar.Parent=frame
+Instance.new("UICorner",jogar).CornerRadius=UDim.new(0,14)
+jogar.Activated:Connect(function()
+ frame.Visible=false
+ local r10=RS:FindFirstChild("SelvaVivaV10")
+ if r10 then r10:FireServer("Jogar") end
+end)
+-- loja dentro do lobby (nada de botoes em cima do analogico)
+local lojaTitulo=Instance.new("TextLabel") lojaTitulo.Size=UDim2.fromScale(0.9,0.05)
+lojaTitulo.Position=UDim2.fromScale(0.05,0.665) lojaTitulo.BackgroundTransparency=1
+lojaTitulo.Text="LOJA" lojaTitulo.TextColor3=Color3.fromRGB(255,220,150)
+lojaTitulo.Font=Enum.Font.GothamBlack lojaTitulo.TextSize=15 lojaTitulo.Parent=frame
+local itensLoja={{"Fruta 30","Fruta"},{"Mel 60","Mel"},{"Pena Veloz 120","PenaVeloz"}}
+for i,it in ipairs(itensLoja) do
+ local b=Instance.new("TextButton") b.Size=UDim2.fromScale(0.29,0.055)
+ b.Position=UDim2.fromScale(0.04+(i-1)*0.325,0.715)
+ b.BackgroundColor3=Color3.fromRGB(160,90,40) b.TextColor3=Color3.new(1,1,1)
+ b.Text=it[1] b.Font=Enum.Font.GothamBold b.TextSize=14 b.Parent=frame
+ Instance.new("UICorner",b).CornerRadius=UDim.new(0,10)
+ b.Activated:Connect(function()
+  local r9=RS:FindFirstChild("SelvaVivaV9")
+  if r9 then r9:FireServer("ComprarItem",it[2]) end
+ end)
+end
+-- abrir/fechar painel fica nos botoes do V10.client (topo-esquerda, analogico livre)
+task.spawn(function()
+ while true do
+  local ls=pl:FindFirstChild("leaderstats") local f=ls and ls:FindFirstChild("Folhas")
+  folhas.Text="Folhas: "..(f and f.Value or 0).."   Animal: "..tostring(pl:GetAttribute("AnimalAtual") or "Lobo")
+  task.wait(0.5)
+ end
+end)
+if remote then remote.OnClientEvent:Connect(function(acao,animal)
+ if acao=="SemFolhas" then status.Text="Folhas insuficientes para "..animal
+ elseif acao=="Equipado" then status.Text=animal.." equipado"
+ elseif acao=="Comprado" then status.Text=animal.." desbloqueado" end
+end) end
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript"><Properties><string name="Name">SelvaVivaV8Client</string><ProtectedString name="Source">-- SELVA VIVA V8 cliente: HUD de missoes, botao de voo da arara e animacao procedural leve.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local pl = Players.LocalPlayer
+local remote = RS:WaitForChild("SelvaVivaV8", 30)
+local remoteV7 = RS:WaitForChild("SelvaVivaV7", 30)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SelvaVivaV8Hud"
+gui.ResetOnSpawn = false
+gui.Parent = pl:WaitForChild("PlayerGui")
+
+local aviso = Instance.new("TextLabel")
+aviso.AnchorPoint = Vector2.new(0.5, 0)
+aviso.Size = UDim2.fromOffset(320, 28)
+aviso.Position = UDim2.new(0.5, 0, 0, 40)
+aviso.BackgroundColor3 = Color3.fromRGB(18, 42, 28)
+aviso.BackgroundTransparency = 0.25
+aviso.TextColor3 = Color3.fromRGB(255, 230, 150)
+aviso.TextSize = 14
+aviso.Font = Enum.Font.GothamBold
+aviso.Text = "" aviso.Visible = false
+aviso.Parent = gui
+Instance.new("UICorner", aviso).CornerRadius = UDim.new(0, 14)
+
+local voar = Instance.new("TextButton")
+voar.Size = UDim2.fromScale(0.18, 0.09)
+voar.Position = UDim2.fromScale(0.8, 0.78)
+voar.BackgroundColor3 = Color3.fromRGB(40, 110, 220)
+voar.TextColor3 = Color3.new(1, 1, 1)
+voar.Text = "VOAR"
+voar.TextScaled = true
+voar.Font = Enum.Font.GothamBlack
+voar.Visible = false
+voar.Parent = gui
+Instance.new("UICorner", voar).CornerRadius = UDim.new(0, 16)
+voar.Activated:Connect(function()
+	if remote then remote:FireServer("AlternarVoo") end
+end)
+
+local function atualizarBotaoVoo()
+	voar.Visible = (pl:GetAttribute("AnimalAtual") or "") == "Arara"
+end
+pl:GetAttributeChangedSignal("AnimalAtual"):Connect(function()
+	atualizarBotaoVoo()
+	if remote then remote:FireServer("AplicarAparencia") end
+end)
+atualizarBotaoVoo()
+
+if remote then
+	remote.OnClientEvent:Connect(function(acao, valor)
+		if acao == "Missao" then
+			aviso.Text = tostring(valor) aviso.Visible = true
+			local meu = aviso.Text
+			task.delay(2.5, function() if aviso.Text == meu then aviso.Visible = false end end)
+		elseif acao == "Voo" then
+			voar.Text = valor and "POUSAR" or "VOAR"
+			aviso.Text = valor and "Voando! Use o joystick/WASD para guiar" or "Pousou"
+		end
+	end)
+	remote:FireServer("ChecarGamePass")
+end
+
+-- Animacao do animal fica no V10.client (sem entortar o root).
+
+-- Avisa o servidor para reaplicar aparencia quando equipar pelo lobby V7
+if remoteV7 then
+	remoteV7.OnClientEvent:Connect(function(acao)
+		if acao == "Equipado" and remote then
+			task.wait(0.3)
+			remote:FireServer("AplicarAparencia")
+			atualizarBotaoVoo()
+		end
+	end)
+end
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript"><Properties><string name="Name">SelvaVivaV9Client</string><ProtectedString name="Source">-- SELVA VIVA V9 cliente V10: so aviso pequeno no topo. Loja fica no lobby fisico/painel.
+local Players=game:GetService("Players") local RS=game:GetService("ReplicatedStorage")
+local pl=Players.LocalPlayer local remote=RS:WaitForChild("SelvaVivaV9",30)
+local gui=Instance.new("ScreenGui") gui.Name="SelvaVivaV9" gui.ResetOnSpawn=false gui.Parent=pl:WaitForChild("PlayerGui")
+local aviso=Instance.new("TextLabel") aviso.AnchorPoint=Vector2.new(0.5,0)
+aviso.Size=UDim2.fromOffset(320,28) aviso.Position=UDim2.new(0.5,0,0,72)
+aviso.BackgroundTransparency=0.25 aviso.BackgroundColor3=Color3.fromRGB(15,40,25)
+aviso.TextColor3=Color3.new(1,1,1) aviso.Font=Enum.Font.GothamBold aviso.TextSize=14
+aviso.Text="" aviso.Visible=false aviso.Parent=gui
+Instance.new("UICorner",aviso).CornerRadius=UDim.new(0,10)
+local seq=0
+if remote then remote.OnClientEvent:Connect(function(acao,txt)
+ seq+=1 local meu=seq aviso.Text=tostring(txt or acao) aviso.Visible=true
+ task.delay(2.5,function() if seq==meu then aviso.Visible=false end end)
+end) end
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript"><Properties><string name="Name">SelvaVivaV10Client</string><ProtectedString name="Source">-- SELVA VIVA V10 cliente: animacao quadrupede (andar/correr/idle), avisos pequenos no topo.
+local Players=game:GetService("Players")
+local RS=game:GetService("ReplicatedStorage")
+local RunService=game:GetService("RunService")
+local pl=Players.LocalPlayer
+local remote=RS:WaitForChild("SelvaVivaV10",30)
+
+local gui=Instance.new("ScreenGui") gui.Name="SelvaVivaV10Hud" gui.ResetOnSpawn=false
+gui.Parent=pl:WaitForChild("PlayerGui")
+-- aviso pequeno no topo, some rapido (nada de escrita gigante no meio)
+local aviso=Instance.new("TextLabel")
+aviso.AnchorPoint=Vector2.new(0.5,0) aviso.Position=UDim2.new(0.5,0,0,8)
+aviso.Size=UDim2.fromOffset(320,28) aviso.BackgroundColor3=Color3.fromRGB(18,42,28)
+aviso.BackgroundTransparency=0.25 aviso.TextColor3=Color3.fromRGB(255,240,200)
+aviso.Font=Enum.Font.GothamBold aviso.TextSize=14 aviso.Text="" aviso.Visible=false aviso.Parent=gui
+Instance.new("UICorner",aviso).CornerRadius=UDim.new(0,10)
+local avisoSeq=0
+local function mostrarAviso(txt)
+	avisoSeq+=1 local meu=avisoSeq
+	aviso.Text=tostring(txt) aviso.Visible=true
+	task.delay(2.5,function() if avisoSeq==meu then aviso.Visible=false end end)
+end
+pl:SetAttribute("MostrarAvisoV10",0)
+-- outros scripts chamam via atributo compartilhado no PlayerGui? usa BindableEvent local
+local bind=Instance.new("BindableEvent") bind.Name="AvisoV10" bind.Parent=gui
+bind.Event:Connect(mostrarAviso)
+if remote then remote.OnClientEvent:Connect(function(acao,txt)
+	if acao=="Aviso" then mostrarAviso(txt) end
+end) end
+
+-- botoes pequenos no topo-esquerda, longe do analogico (canto inferior esquerdo livre)
+local function botao(texto,y,cor)
+	local b=Instance.new("TextButton")
+	b.Position=UDim2.fromOffset(10,y) b.Size=UDim2.fromOffset(104,36)
+	b.BackgroundColor3=cor b.TextColor3=Color3.new(1,1,1) b.Text=texto
+	b.Font=Enum.Font.GothamBlack b.TextSize=15 b.Parent=gui
+	Instance.new("UICorner",b).CornerRadius=UDim.new(0,10)
+	return b
+end
+local btnLobby=botao("Lobby",70,Color3.fromRGB(18,42,28))
+btnLobby.Activated:Connect(function()
+	if remote then remote:FireServer("VoltarLobby") end
+	local lobbyGui=pl.PlayerGui:FindFirstChild("SelvaVivaLobby")
+	local frame=lobbyGui and lobbyGui:FindFirstChildOfClass("Frame")
+	if frame then frame.Visible=true end
+end)
+local btnJogar=botao("JOGAR",112,Color3.fromRGB(35,140,60))
+btnJogar.Activated:Connect(function()
+	if remote then remote:FireServer("Jogar") end
+	local lobbyGui=pl.PlayerGui:FindFirstChild("SelvaVivaLobby")
+	local frame=lobbyGui and lobbyGui:FindFirstChildOfClass("Frame")
+	if frame then frame.Visible=false end
+end)
+
+-- animacao do animal: patas alternadas, corpo balanca, cabeca, cauda, orelhas, asas
+local juntas={} local modeloAtual=nil
+local function coletar(char)
+	juntas={} modeloAtual=nil
+	local modelo=char and char:FindFirstChild("AnimalV10")
+	if not modelo then return end
+	modeloAtual=modelo
+	for _,a in ipairs(modelo:GetDescendants()) do
+		if a:IsA("Motor6D") then
+			if not juntas[a.Name] then juntas[a.Name]={} end
+			table.insert(juntas[a.Name],{m=a,c0=a.C0})
+		end
+	end
+end
+local fase=0
+RunService.RenderStepped:Connect(function(dt)
+	local char=pl.Character if not char then return end
+	local modelo=char:FindFirstChild("AnimalV10")
+	if modelo~=modeloAtual then coletar(char) end
+	if not modeloAtual then return end
+	-- humano invisivel tambem no cliente (acessorios que carregam depois)
+	for _,a in ipairs(char:GetDescendants()) do
+		if (a:IsA("BasePart") or a:IsA("Decal")) and not a:FindFirstAncestor("AnimalV10") then
+			if a:IsA("BasePart") then a.LocalTransparencyModifier=1 end
+			a.Transparency=1
+		end
+	end
+	local root=char:FindFirstChild("HumanoidRootPart")
+	local hum=char:FindFirstChildOfClass("Humanoid")
+	if not root or not hum then return end
+	local vel=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z).Magnitude
+	local andar=math.clamp(vel/16,0,1.4)
+	fase+=dt*(4+vel*0.55)*math.max(andar,0.001)
+	local t=os.clock()
+	local function aplicar(nome,rot)
+		local lista=juntas[nome] if not lista then return end
+		for _,j in ipairs(lista) do
+			if j.m.Parent then j.m.C0=j.c0*rot end
+		end
+	end
+	-- patas: diagonal alternada (FL+BR juntas, FR+BL juntas); correr = amplitude maior
+	local amp=0.62*andar
+	aplicar("LegFL",CFrame.Angles(math.sin(fase)*amp,0,0))
+	aplicar("LegBR",CFrame.Angles(math.sin(fase)*amp,0,0))
+	aplicar("LegFR",CFrame.Angles(math.sin(fase+math.pi)*amp,0,0))
+	aplicar("LegBL",CFrame.Angles(math.sin(fase+math.pi)*amp,0,0))
+	-- corpo: sobe/desce e inclina ao correr; respira parado
+	local bob=math.sin(fase*2)*0.07*andar+math.sin(t*2)*0.02
+	aplicar("BodyJoint",CFrame.new(0,bob,0)*CFrame.Angles(math.sin(fase*2)*0.035*andar,0,math.sin(fase)*0.02*andar))
+	aplicar("HeadJoint",CFrame.new(0,math.sin(fase*2+0.6)*0.05*andar,0)*CFrame.Angles(math.sin(t*1.6)*0.04-0.08*andar,math.sin(t*0.7)*0.06*(1-math.min(andar,1)),0))
+	aplicar("JawJoint",CFrame.Angles(andar&gt;0.7 and 0.18 or 0,0,0))
+	aplicar("TailJoint",CFrame.Angles(0,math.sin(t*(3+andar*5))*0.35,0))
+	aplicar("EarJoint",CFrame.Angles(math.sin(fase*2)*0.08*andar,0,0))
+	local voando=pl:GetAttribute("Voando")
+	local asa=voando and math.sin(t*14)*0.7 or math.sin(t*2)*0.05
+	aplicar("WingL",CFrame.Angles(0,0,asa))
+	aplicar("WingR",CFrame.Angles(0,0,-asa))
+end)
+print("SELVA VIVA V10 cliente pronto")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript"><Properties><string name="Name">SelvaVivaV11Client</string><ProtectedString name="Source">-- V11 cliente: camera perto do animal
+local pl=game:GetService("Players").LocalPlayer
+pl.CameraMinZoomDistance=7
+pl.CameraMaxZoomDistance=26
+local cam=workspace.CurrentCamera
+if cam then cam.FieldOfView=70 end
+print("SELVA VIVA V11 camera perto")
+</ProtectedString><bool name="Disabled">false</bool></Properties></Item></Item></Item>
+<Item class="StarterGui"><Properties><string name="Name">StarterGui</string></Properties></Item>
+<Item class="StarterPack"><Properties><string name="Name">StarterPack</string></Properties></Item>
+<Item class="SoundService"><Properties><string name="Name">SoundService</string></Properties></Item>
+</roblox>
